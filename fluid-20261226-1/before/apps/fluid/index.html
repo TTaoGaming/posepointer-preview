@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" data-version="2026-12-26T0954Z 1016db0">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="../../pwa/posepointer-192.png">
+
+<script src="../kit/kit.js" data-app="fluid" data-label="Fluid colors" data-work="{&quot;read&quot;: &quot;none&quot;}"></script>
+<title>Fluid colors</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#000;touch-action:none;user-select:none;-webkit-user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0} /* the name, for screen readers */
+/* The one instruction; it goes when color follows a hand and comes back when every hand has been gone a few seconds.
+   It stands under the logo, however tall that is: logo.js says how high the logo's foot is. At home it stays clear of the bar. */
+#hint{--least:calc(env(safe-area-inset-bottom) + 104px);position:fixed;left:0;right:0;bottom:max(var(--least),min(max(24%,calc(env(safe-area-inset-bottom) + 130px)),calc(var(--logo-foot,100vh) - 1.3em - 1.5vh)));margin:0;padding:0 24px;color:#fff;font:600 clamp(22px,3.4vmin,44px)/1.3 system-ui,sans-serif;text-align:center;text-shadow:0 1px 10px #000c;pointer-events:none;transition:opacity .6s}
+#hint.far{--least:1.5vh;font-size:clamp(22px,min(6vh,4.5vw),200px)}
+#hint.gone,[data-pp-paused] #hint,[data-pp-lesson] #hint{opacity:0}
+#made{position:fixed;left:calc(env(safe-area-inset-left) + 14px);top:calc(env(safe-area-inset-top) + 10px);margin:0;color:#fff;font:600 13px/1.3 system-ui,sans-serif;opacity:.8;text-shadow:0 0 6px #000;pointer-events:none}
+#made.dark{color:#14181f;text-shadow:0 0 6px #fff}
+#hint.dark{color:#14181f;text-shadow:0 0 12px #fff,0 0 4px #fff}
+#problem{position:fixed;inset:0;display:grid;place-items:center;margin:0;padding:24px;color:#fff;font:600 22px/1.4 system-ui,sans-serif;text-align:center}
+#problem[hidden]{display:none}
+</style>
+</head>
+<body>
+<canvas role="img" aria-label="Colors that flow where you move"></canvas>
+<h1></h1>
+<p id="hint"></p>
+<p id="made" hidden>Made with PosePointer</p>
+<p id="problem" role="alert" hidden></p>
+<!-- script.js looks for these; its advertisement is never shown -->
+<div hidden><div class="promo"><i class="promo-close"></i><i id="apple_link"></i><i id="google_link"></i></div></div>
+<script src="vendor/idb-keyval.js"></script>
+<script src="stock-page.js"></script>
+<script src="lighter.js"></script>
+</body>
+</html>
