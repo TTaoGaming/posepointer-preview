@@ -940,10 +940,11 @@ float runeNoise(vec3 p) {
 var READ = `
 vec2 runeUv;
 if (runeFlat > 0.5) runeUv = vRune.xy;
-else runeUv = vec2(fract(0.5 - atan(vRune.z, vRune.x) / 6.2831853), vRune.y);
-vec2 runeDx = dFdx(runeUv), runeDy = dFdy(runeUv);
-runeDx.x -= floor(runeDx.x + 0.5); runeDy.x -= floor(runeDy.x + 0.5);
-vec3 runeInk = textureGrad(runeMap, runeUv, runeDx * 0.8, runeDy * 0.8).rgb;
+else {
+  float runeTurn = 0.5 - atan(vRune.z, vRune.x) / 6.2831853, runeA = fract(runeTurn), runeB = fract(runeTurn + 0.5) - 0.5;
+  runeUv = vec2(fwidth(runeA) <= fwidth(runeB) + 0.0001 ? runeA : runeB, vRune.y);
+}
+vec3 runeInk = texture2D(runeMap, runeUv, -0.3).rgb;
 // The head is laid flat over the wrist bones, so it fades on the faces turned sideways, where it would smear into streaks.
 if (runeFlat > 0.5) runeInk *= smoothstep(0.2, 0.6, abs(normalize(vNormal).z));
 // Old bone: broad mottling, fine grain, darker toward the joints.
@@ -993,7 +994,6 @@ var look = {
       paint(g);
       const map = new T.CanvasTexture(canvas);
       map.colorSpace = T.NoColorSpace;
-      map.anisotropy = 4;
       map.wrapS = T.RepeatWrapping;
       textures.push(map);
       return map;

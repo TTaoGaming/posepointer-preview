@@ -8,7 +8,7 @@
 // The next release is fetched beside this one, and used once every page of this one is closed.
 // site/build.py puts the same worker at sw.js and at whiteboard/sw.js. The second one takes over from the older worker there, which
 // people have from a visit before 2027. Both use one cache.
-const LIST = '462c1ee31753f4a9efbebb175c4c36d36556e7a805d29f542bd9da98f2418949';
+const LIST = '8e4f3d50fa3ec47c3097e77119a12c2e68f15d36a8d51cb412d43d6f6510b68a';
 // The folders of apps whose row in site/apps.json says "offline": "opened". Such an app is not fetched with the site: all of it is, once it is opened.
 const LATER = [];
 const ROOT = new URL(self.location.pathname.endsWith('/whiteboard/sw.js') ? '../' : './', self.location.href);
