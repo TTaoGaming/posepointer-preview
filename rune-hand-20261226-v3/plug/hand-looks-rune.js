@@ -1154,12 +1154,12 @@ var BONE = "#eadfc2";
 function lights(glow, seconds) {
   const band = (from, width) => Math.exp(-((from / width) ** 2));
   return {
-    runes: (at) => at > glow.reach ? 0 : glow.base * 0.45 + glow.amp * band(at - glow.front, 0.14) + glow.press,
+    runes: (at) => at > glow.reach ? 0 : glow.base * 0.12 + glow.amp * band(at - glow.front, 0.14) + glow.press * 0.1,
     body(at) {
       const fromHead = Math.min(at, 1 - at);
       if (fromHead * 2 > glow.reach) return 0;
       const apart = Math.abs(at - glow.front);
-      return glow.base * 0.1 + Math.min(1, glow.amp * 2.2) * band(Math.min(apart, Math.abs(1 - apart)), 0.07) + glow.press * 0.8;
+      return glow.base * 0.1 + Math.min(1, glow.amp * 2.2) * band(Math.min(apart, Math.abs(1 - apart)), 0.07) + glow.press * 0.45;
     },
     ember: glow.fist > 0.55 ? glow.fist * (0.55 + 0.45 * (0.5 + 0.5 * Math.sin(seconds * 5.5)) ** 2) : 0
   };
