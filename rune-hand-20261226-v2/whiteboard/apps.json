@@ -1,0 +1,35 @@
+[
+  {
+    "id": "touch",
+    "label": "Touch test",
+    "detail": "See every touch",
+    "url": "apps/touch/tracker/multi-touch-tracker-pointer-hud.html",
+    "icon": "hand-tap-fill",
+    "more": true,
+    "avoid": ".dg.main,.dg .close-button,.dg li.cr"
+  },
+  {
+    "id": "excalidraw",
+    "label": "Whiteboard",
+    "detail": "Draw in the air",
+    "url": "apps/excalidraw/index.html",
+    "handReach": false,
+    "icon": "pencil-line-fill",
+    "startTitle": "Draw with your hands",
+    "controls": "drawing-editor",
+    "drawing": {
+      "canvas": "canvas.excalidraw__canvas.interactive",
+      "pencil": "input[data-testid=\"toolbar-freedraw\"]:checked",
+      "ready": [
+        ".excalidraw canvas",
+        "[data-testid=\"toolbar-freedraw\"]"
+      ]
+    },
+    "twoHandPinch": true,
+    "carryStroke": true,
+    "wholeScreen": true,
+    "ownBackground": true,
+    "cameraView": "settings",
+    "trailer": true
+  }
+]

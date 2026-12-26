@@ -1,0 +1,35 @@
+{
+ "about": "Every setting of Sculpting. 'preset' picks one of 'presets'. material is SculptGL's picture number: 1 red clay, 5 clay, 7 green, 8 white. strength multiplies each tool's own strength. radius is in screen pixels. This app makes no sounds. Hold time, press sounds and cursor belong to PosePointer.",
+ "preset": "clay",
+ "presets": {
+  "clay": {"material": 5, "back": "#323232", "ink": "#ffffff", "strength": 1},
+  "plaster": {"material": 8, "back": "#24343c", "ink": "#ffffff", "strength": 0.7},
+  "terracotta": {"material": 1, "back": "#2b2420", "ink": "#fff3e2", "strength": 1.3}
+ },
+ "tools": [
+  {"tool": 0, "label": "Clay", "reach": 1, "strength": 0.5, "carves": true},
+  {"tool": 9, "label": "Pull", "reach": 2, "strength": 1},
+  {"tool": 3, "label": "Smooth", "reach": 1.2, "strength": 0.75}
+ ],
+ "sizes": [
+  {"label": "small", "radius": 30},
+  {"label": "medium", "radius": 55},
+  {"label": "large", "radius": 95}
+ ],
+ "startSize": 1,
+ "mirror": true,
+ "floorGrid": false,
+ "zoomTall": 0.8,
+ "zoomWide": 1,
+ "words": {
+  "carve": "Carve",
+  "size": "Size",
+  "undo": "Undo",
+  "redo": "Redo",
+  "startOver": "Start over",
+  "leave": "Your clay is not kept when you leave.",
+  "no3D": "This browser cannot show 3D, so Sculpting cannot open here.",
+  "lost3D": "The 3D picture stopped. Open Sculpting again from the Menu.",
+  "broken": "Sculpting did not open. Open it again from the Menu."
+ }
+}

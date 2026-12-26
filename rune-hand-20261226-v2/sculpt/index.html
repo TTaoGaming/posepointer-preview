@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" data-version="2026-12-26T1126Z 11a434f">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; worker-src 'self' blob:; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="../whiteboard/pwa/posepointer-192.png">
+<link rel="manifest" href="../sculpt/manifest.webmanifest">
+<script src="../door.js"></script>
+<script type="module" src="../offline.js"></script>
+<script src="../kit/kit.js" data-app="sculpt" data-label="Sculpting" data-work="{&quot;read&quot;: &quot;page&quot;, &quot;clears&quot;: [&quot;Start over&quot;], &quot;files&quot;: [{&quot;label&quot;: &quot;Save for 3D print&quot;, &quot;end&quot;: &quot;stl&quot;, &quot;call&quot;: &quot;sculptApp._gui._ctrlFiles.saveFileAsSTL&quot;}]}"></script>
+<title>Sculpting</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:var(--back,#323232);color:var(--ink,#fff);touch-action:none;user-select:none;-webkit-user-select:none}
+#viewport{position:fixed!important;inset:0!important;width:100%!important;height:100%!important}
+#canvas{display:block;width:100%;height:100%;touch-action:none}
+/* SculptGL builds its own panels. They stay out of sight: every command is in PosePointer's Menu. */
+body>:not(#viewport,#now,#sorry),#viewport>:not(#canvas){display:none!important}
+#now{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:12px;margin:0;font:600 18px/1.2 system-ui,sans-serif;pointer-events:none;text-shadow:0 1px 3px #000a}
+#sorry{position:fixed;inset:0;margin:auto;height:fit-content;padding:24px;box-sizing:border-box;text-align:center;font:600 20px/1.4 system-ui,sans-serif}
+#now[hidden],#sorry[hidden]{display:none}
+</style>
+</head>
+<body oncontextmenu="return false;">
+<!-- SculptGL looks these up by name. Switched off, so no file can be opened. -->
+<input type="file" id="fileopen" disabled>
+<input type="file" id="backgroundopen" disabled>
+<input type="file" id="alphaopen" disabled>
+<input type="file" id="textureopen" disabled>
+<input type="file" id="matcapopen" disabled>
+<div id="viewport"><canvas id="canvas"></canvas></div>
+<h1 id="now" aria-live="polite">Clay</h1>
+<p id="sorry" role="alert" hidden></p>
+<script src="sculptgl.js"></script>
+<script src="sculpt.js"></script>
+</body>
+</html>

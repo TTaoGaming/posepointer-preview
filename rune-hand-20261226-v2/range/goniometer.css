@@ -1,0 +1,72 @@
+/* one column on a phone: the hands on top, the finger bands under them; side by side when the screen is wide */
+body{display:grid;height:100dvh;overflow:hidden;grid-template:auto minmax(0,1fr) auto auto auto/minmax(0,1fr);grid-template-areas:"top" "stage" "side" "dock" "foot"}
+header{grid-area:top;display:flex;align-items:center;gap:8px;min-height:48px;padding:max(4px,env(safe-area-inset-top),var(--pp-bar-bottom,0px)) max(14px,var(--camera-w,0px)) 0 14px}
+body:not([data-screen=measure]) header{min-height:max(52px,var(--camera-h,0px))!important;align-content:flex-start}
+h1{font-size:19px;margin:0;white-space:nowrap}#stamp{font-size:12px;color:var(--soft)}#more{margin-left:auto}#more button{white-space:nowrap;min-height:44px;padding:4px 14px;font-size:14px}
+h2{font-size:26px;line-height:1.2;text-align:center;margin:4px 0 14px}
+#stage{grid-area:stage;position:relative;min-height:0;margin:0 12px}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%}#points{pointer-events:none}
+#how{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border-radius:24px;background:var(--bg)}
+#cam{position:absolute;right:0;top:0;width:96px;border-radius:14px;transform:scaleX(-1)}
+#cue{position:absolute;inset:auto 0 0;margin:0;text-align:center;font-size:18px;font-weight:600}
+#ready,#live,#readout{grid-area:side;padding:8px 12px 0;min-width:0}svg{display:block;width:100%;font-family:system-ui,-apple-system,sans-serif}
+.row{display:grid;gap:8px}#dock{grid-area:dock;padding:8px 12px 0;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+#ready button{min-height:64px;border-radius:20px;font-size:17px}#dock button{min-height:54px}.main{background:#0a6fe0;border-color:#0a6fe0;color:#fff}
+footer{grid-area:foot;padding:6px 16px max(8px,env(safe-area-inset-bottom));font-size:12px;color:var(--soft);text-align:center}footer p{margin:2px 0}#said{color:#ffd38f;font-size:14px}#said:empty,#cue:empty,#dock:empty{display:none}
+body:not([data-screen=start]) #ready,body:not([data-screen=start]) #how,body:not([data-screen=measure]) #live,body:not([data-screen=measure]) #cue,body:not([data-screen=measure]) #cam,body:not([data-screen=measure]) #points,body:not([data-screen=readout]) #readout{display:none}
+/* the record sheet: black lines on white, as on paper; colour only names the finger */
+#readout{background:#fff;color:#191919;--ink:#191919;--soft:#444;--line:#191919;--grid:#d5d9e0;border-radius:14px}[data-screen=readout] #readout{padding:10px 10px 4px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line);margin-bottom:10px}.fields>*{margin:0;padding:3px 8px;font-size:11.5px;min-width:0}.fields>:nth-child(2){border-left:1px solid var(--line)}.fields p{grid-column:1/3;border-top:1px solid var(--line);display:flex;gap:10px;align-items:baseline}
+#readout input,#readout textarea{display:block;width:100%;box-sizing:border-box;min-height:32px;border:0;padding:2px 0;background:none;color:inherit;font:500 16px/1.3 inherit;font-family:inherit;border-radius:0;text-align:left}.fields span{font-size:15px;font-weight:500;display:block;padding:4px 0}.notes{display:block;border:1px solid var(--line);padding:3px 8px;font-size:11.5px;margin:8px 0}#readout textarea{resize:vertical}
+.chart .both{display:flex;justify-content:space-evenly}.ways th{font-weight:500;font-size:11px}.chart .ways th{padding:1px 0}.ways span{display:inline-block;width:50%}.chart td.differs{outline:2.5px solid var(--ink);outline-offset:-3px}.again::after{content:" *"}.key .again::after{content:none}
+.look td{padding:0!important}.look svg{width:100%}
+.tries{width:100%;border-collapse:collapse;margin:8px 0;font-size:13.5px;font-variant-numeric:tabular-nums}.tries th,.tries td{border:1px solid var(--line);padding:5px 3px;text-align:center}.tries th:first-child{text-align:left}
+/* results: the chart leads; the hand over it is the key to the finger colours */
+[data-screen=readout]{grid-template-rows:auto minmax(0,1fr) minmax(0,max-content) auto auto}#readout{overflow:auto;min-height:0;padding-top:0;container-type:inline-size}.chart{--u:4cqw}
+.chart{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums;margin-bottom:12px}
+.chart th,.chart td{border:1px solid var(--line);padding:4px 0;text-align:center;line-height:1.2}.chart th:first-child{width:17.5%;text-align:left;padding-left:6px;font-size:14px}
+.chart thead th:first-child{font-size:17px}.chart thead th{padding:0}.chart thead th:first-child{padding-left:6px}
+.chart button{width:100%;min-height:44px;border:0;border-bottom:4px solid var(--c);border-radius:0;background:none;padding:0;font-size:14px}
+.chart small{display:block;font-weight:500;font-size:clamp(9.5px,.76*var(--u),15px);letter-spacing:-.4px;white-space:nowrap}.chart td{cursor:pointer}.chart td b{display:inline-block;font-size:min(22px,var(--u));letter-spacing:-.3px;padding:2px 3px;white-space:nowrap}.chart .total b{font-size:min(22px,.93*var(--u));letter-spacing:-.5px;padding:2px 0}.chart .total{background:#eef0f4}
+.chart .low{display:block;margin:0 3px}.chart .low small:first-child:not(:last-child){text-align:left;font-size:clamp(9.5px,.68*var(--u),15px)}.chart .low small+small{text-align:right}
+.chart .err{display:block;position:relative;height:10px;margin:1px 6px;background:linear-gradient(var(--grid),var(--grid)) center/100% 2px no-repeat}
+.chart .err::before{content:"";position:absolute;inset:0 var(--b) 0 var(--a);border:solid var(--c);border-width:0 2px;background:linear-gradient(var(--c),var(--c)) center/100% 3px no-repeat;min-width:4px}
+.chart .err i{position:absolute;top:1.5px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--ink)}
+.key{margin:0 0 4px;font-size:12.5px;color:var(--soft);display:flex;flex-wrap:wrap;gap:2px 14px}.key i{display:inline-block;width:22px;height:9px;border-radius:4px;background:var(--soft);margin-right:5px}.key .stop{background:#aab4c673;border:1.5px solid var(--ink)}.key .differs{background:none;border:2px solid #ffd38f;height:12px;vertical-align:-1px}
+.whole{margin:8px 0 4px}
+#close{position:fixed;inset:8px 8px 52px;margin:auto;max-width:620px;max-height:760px;z-index:2;background:var(--plate);border:1px solid var(--line);border-radius:22px;padding:14px;overflow:auto}
+#close .top{display:flex;justify-content:space-between;align-items:center}#close h3{margin:0;font-size:22px}#close .top button{min-width:88px}
+.pick{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:10px 0}.pick button{min-height:46px;font-size:13.5px;border-bottom:4px solid var(--c)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 14px;text-align:center}.two h4{margin:4px 0;font-size:15px}.two .side{width:min(100%,250px);margin:auto}
+#results{position:fixed;inset:8px;margin:auto;max-width:560px;z-index:3}
+@media (min-width:700px) and (orientation:portrait){#ready,#live,#readout,#dock{width:100%;max-width:760px;margin:auto}#readout{margin:0 auto}.chart th:first-child,.chart button{font-size:18px}.key{font-size:15px}}
+@media (orientation:landscape){
+  body{grid-template:auto minmax(0,1fr) auto auto/minmax(0,1fr) minmax(0,1fr);grid-template-areas:"top top" "stage side" "stage dock" "foot foot"}
+  #ready,#live{align-self:center}#dock{padding-bottom:4px}
+  /* each hand stands over its own chart */
+  body[data-screen=readout]{grid-template:auto minmax(0,1fr) minmax(0,max-content) auto auto/minmax(0,1fr);grid-template-areas:"top" "stage" "side" "dock" "foot"}
+  .chart{--u:1.9cqw}#readout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 24px;width:100%;max-width:1320px;margin:0 auto}.key,.fields,.notes{grid-column:1/3}.fields{grid-template-columns:2fr 2fr 1.4fr}.fields p{grid-column:auto;border:0;border-left:1px solid var(--line);display:block}
+  [data-screen=readout] #stage{width:calc(100% - 24px);max-width:1296px;margin:0 auto}[data-screen=readout] #dock{width:100%;max-width:1320px;margin:0 auto}
+}
+@media (orientation:landscape) and (min-width:1000px) and (min-height:600px){.chart th:first-child,.chart button{font-size:16px}.key{font-size:14px}}
+@media (orientation:landscape) and (max-height:500px){header{min-height:44px}h1{font-size:16px}h2{font-size:18px;margin-bottom:8px}#ready button,#dock button{min-height:46px;font-size:14px}#ready{padding-top:0}footer{padding:2px 12px 4px}footer p{margin:0}#cam{width:72px}#cue{font-size:15px}}
+@media (orientation:landscape) and (max-height:340px){#ready h2{display:none}}
+/* the camera picture stays off the fingertips, and small print stays readable over the full picture */
+@media (orientation:landscape){#cam[data-camera-view=pip]{width:min(160px,18vh)!important}}#cam[data-camera-view=mirror]{opacity:.28}
+.chart td sup{position:absolute;font-size:.68em;line-height:1;margin:-1px 0 0 0}
+/* the therapist's own readings: the sheet's paper and lines, with a box to type in for each joint */
+#clinic{position:fixed;inset:8px;margin:auto;max-width:760px;z-index:3;background:#fff;color:#191919;--ink:#191919;--soft:#444;--line:#191919;border-radius:20px;padding:14px;overflow:auto}
+#clinic .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}#clinic h3{margin:0;font-size:22px}#clinic h4{margin:18px 0 6px;font-size:17px}
+#clinic button{background:#fff;border-color:#8a93a3;color:#191919;min-height:44px}#clinic .top button{min-width:88px}#clinic button[aria-pressed=true]{background:#191919;color:#fff;border-color:#191919}#clinic button.main{background:#0a6fe0;border-color:#0a6fe0;color:#fff;min-height:52px;font-size:17px}
+.how{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.how label{grid-column:span 4;font-size:12.5px}.how label+label{grid-column:span 2}.how input{display:block;width:100%;min-height:44px;border:1px solid #8a93a3;border-radius:10px;background:#fff;color:#191919;padding:0 8px;font:500 16px/1 inherit;font-family:inherit;color-scheme:light}
+.choice{grid-column:span 3;display:grid;grid-template-columns:1fr 1fr;gap:4px}.choice:last-child{grid-column:span 6}
+#clinic .note{font-size:13px;color:var(--soft);margin:8px 0}#clinic .note:empty,#clinic .said:empty{display:none}#clinic .said{color:#0a4f9e;font-weight:600;margin:8px 0}
+#clinic table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}#clinic th,#clinic td{border:1px solid var(--line);padding:4px 3px;text-align:center;font-size:13.5px}#clinic tbody th{text-align:left;padding-left:6px;font-size:14px}
+.enter{table-layout:fixed;margin-top:8px}.enter th:first-child{width:19%;text-align:left;padding-left:6px!important}.enter thead th+th{border-bottom:4px solid var(--c)}.enter small{display:block;font-size:11.5px;font-weight:500;line-height:1.25}.enter small.mine{font-weight:700;font-size:13px}
+.enter input{width:100%;min-height:44px;border:0;border-radius:6px;background:#eef3fb;color:#191919;text-align:center;font:600 17px/1 inherit;font-family:inherit;padding:0;color-scheme:light;appearance:textfield;-moz-appearance:textfield}.enter input::-webkit-inner-spin-button{display:none}
+#clinic li{margin:4px 0;font-size:14px}#clinic ul{padding-left:18px}#clinic summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer}#clinic li button{min-height:44px;padding:4px 12px}.three td:nth-child(4){font-weight:700}@media (min-width:380px){.three td:last-child{white-space:nowrap}}
+@media (max-width:620px){
+  /* on a phone each joint is a card of its own: seven columns do not fit */
+  .facts thead{display:none}.facts tr{display:grid;grid-template-columns:repeat(4,auto);border:1px solid var(--line);margin-bottom:6px;padding:6px}.facts th,.facts td{border:0!important;text-align:left!important;padding:2px 4px!important}.facts th{grid-column:1/5;font-size:15px!important}.facts td:nth-child(4)::before,.facts td:nth-child(2)::before,.facts td:nth-child(3)::before,.facts td:nth-child(5)::before,.facts td:nth-child(6)::before{content:attr(data-head);display:block;font-size:11px;color:var(--soft)}
+  .facts td:nth-child(6){grid-column:1/5}.facts td:nth-child(6)::before{display:inline!important;content:"Your repeats: "!important}.facts td:nth-child(7){grid-column:1/5;font-weight:600}
+}

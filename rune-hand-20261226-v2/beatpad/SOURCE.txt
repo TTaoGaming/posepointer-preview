@@ -1,0 +1,28 @@
+Music maker is BeepBox, by John Nesky and contributing authors. https://github.com/johnnesky/beepbox
+Licence: MIT, see LICENSE.md in this folder.
+
+beepbox_editor.min.js is BeepBox 4.2.2, the built editor from website/ at commit 355e510 (short hash, as written in
+commit 2a58817 "Music trial" on branch eight/beatpad-1223, which brought this file in). The file was taken from that
+branch as it is; it was not built again for this change, and the full commit hash was not looked up.
+
+Three changes inside beepbox_editor.min.js. Its call
+  "serviceWorker"in navigator&&navigator.serviceWorker.register("/service_worker.js",{updateViaCache:"all",scope:"/"}).catch((()=>{}))
+is replaced by
+  void 0/* beatpad: service worker call removed */
+because the page lives inside a larger site that has its own service worker. Its MP3 export fetched the lamejs library from
+cdn.jsdelivr.net, which the page rule forbids: that address is replaced by an empty one, and the .mp3 choice is taken out of its list.
+
+Everything else is ours and outside the editor:
+- index.html, beatpad.css: one note grid, one Play button and one line of help. BeepBox's own screen stands beside the page, out of sight.
+- grid.js: draws the notes of BeepBox's pattern and writes them. In BeepBox's own grid half of the height is gaps between the rows,
+  and a new note takes half a square, so notes did not land where a hand pointed.
+- beatpad.js: BeepBox's settings, its saved data under our own key, the address kept as it is, the starting tune, Play, the help,
+  the Menu actions, the tune as text for the shared Save button, the sound file (WAV, made by BeepBox's own synthesizer), and
+  stopping the sound when the page is left.
+- beatpad.json: the settings and the presets.
+The starting tunes are traditional children's songs (Twinkle Twinkle Little Star, Mary Had a Little Lamb) and a
+plain rising and falling chord.
+- sound-code.js: BeepBox builds its sound code as text with new Function, which the page rule forbids, so the app was
+  silent. This file holds that code written out for the sounds named in beatpad.json (from BeepBox, MIT) and hands it
+  over when BeepBox asks. The page rule is unchanged. A new sound in beatpad.json needs this file made again.
+- icons: play-fill and stop-fill from Phosphor 2.1.1, MIT, see icons/LICENSE.

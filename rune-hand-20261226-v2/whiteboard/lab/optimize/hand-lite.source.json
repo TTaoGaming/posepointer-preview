@@ -1,0 +1,9 @@
+{
+  "file": "hand-lite.bin",
+  "sha256": "fee0f300f02eba0ed48f618c2a90fd8d49ea51468b2931e8de2440257ca4f60d",
+  "what": "Google MediaPipe Gesture Recognizer FP16 v1 with Google's lite hand landmark part in place of the full one",
+  "changed": "That one part was swapped, and the description block the tracker asks for was copied onto it. No weight was changed. Made by make-lite.py.",
+  "lite_part": {"file": "hand_landmark_lite.tflite", "from": "npm @mediapipe/hands 0.4.1675469240", "sha256": "d7fde8ac11f8ce03f8663775bfc323f4fc9f2a38062b4f4efa142874ef5b2a48"},
+  "the_rest": "../../vendor/models/gesture_recognizer.SOURCE.txt",
+  "license": "Apache-2.0, ../../vendor/Apache-2.0.txt"
+}
