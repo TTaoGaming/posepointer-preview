@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en" data-teach data-version="2026-12-26T1222Z eddc1c9"><head><meta charset="utf-8">
+<!-- This page reads a camera, so the browser itself refuses to send anything to another site (the hand tracker tries to send a usage log). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob:; media-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<base href="../whiteboard/lab/atlas/"><title>Hand anatomy | PosePointer</title><link rel="icon" href="../../../whiteboard/pwa/posepointer-192.png">
+<link rel="manifest" href="../../../anatomy/manifest.webmanifest">
+<script src="../../../door.js"></script>
+<script type="module" src="../../../offline.js"></script>
+<script src="../../../kit/kit.js" data-app="anatomy" data-label="Hand anatomy" data-work="{&quot;read&quot;: &quot;page&quot;}"></script><link rel="stylesheet" href="atlas.css"></head>
+<body>
+<header><h1>Hand anatomy</h1><span id="stamp"></span>
+  <div id="looks" role="group" aria-label="Colours"></div></header>
+<main id="stage">
+  <canvas id="gl" aria-label="3D hand. Drag to turn, pinch to zoom, tap a part to name it."></canvas>
+  <div id="pins"></div>
+  <p id="status" role="status">Loading the hand…</p>
+  <div id="say" role="status" hidden></div>
+  <div id="pip" hidden><video id="cam" playsinline muted></video><canvas id="points" aria-label="Tracked hand"></canvas></div>
+  <section id="card" aria-live="polite" hidden></section>
+  <section id="sheet" hidden>
+    <div id="sheet-top"></div>
+    <h2>Look from</h2><div id="views" class="row"></div>
+    <h2>Hand</h2><div id="sides" class="row"></div>
+    <h2>Detail</h2><div id="detail" class="row"></div>
+    <h2><label for="search">Find a part</label></h2><input id="search" type="search" placeholder="Type a name, such as thumb" autocomplete="off"><div id="list"></div>
+    <footer><p>Ligaments, palm plates, finger pulleys and nerves are our drawings, not scans. Not drawn yet: the extensor hood, the deep ulnar nerve and the nerves on the back of the hand.</p>
+    <p>Teaching picture of one adult hand, not a measurement or diagnosis. Scans adapted from BodyParts3D, © The Database Center for Life Science. Licensed <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p></footer>
+  </section>
+</main>
+<nav id="dock"><div id="fingers" class="row" role="group" aria-label="Which finger"></div><div id="layers" class="row" role="group" aria-label="Layers"></div></nav>
+<script type="module" src="app.mjs"></script>
+</body></html>

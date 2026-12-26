@@ -1,0 +1,24 @@
+{
+ "name": "Music maker",
+ "short_name": "Music maker",
+ "id": "/beatpad/",
+ "start_url": "../whiteboard/?tester=beatpad",
+ "scope": "../",
+ "display": "standalone",
+ "background_color": "#000000",
+ "theme_color": "#000000",
+ "icons": [
+  {
+   "src": "/whiteboard/pwa/posepointer-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/whiteboard/pwa/posepointer-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}

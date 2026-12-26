@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en" data-version="2026-12-26T1222Z eddc1c9" data-local-shell="PUBLIC-BETA" data-p4-boot data-p3-build="Public beta">
+<head>
+  <meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self' blob: data:; script-src 'self' 'wasm-unsafe-eval' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline'; connect-src 'self' blob: data:; font-src 'self' data:; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"><script>if(location.protocol==="http:"&&location.hostname==="posepointer.com")location.replace("https://posepointer.com"+location.pathname+location.search+location.hash)</script>
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'self' data:">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>PosePointer</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" href="./pwa/posepointer-192.png">
+  <link rel="stylesheet" href="vendor/webawesome/styles/webawesome.css">
+  <link rel="stylesheet" href="vendor/tracky-mouse/tracky-mouse.css">
+  <link rel="stylesheet" href="lab.css">
+  <link rel="stylesheet" href="ui/study.css">
+  <link rel="stylesheet" href="ui/room.css">
+  <script type="module" src="vendor/webawesome/components/badge/badge.js"></script>
+  <script type="module" src="vendor/webawesome/components/button/button.js"></script>
+  <script type="module" src="vendor/webawesome/components/icon/icon.js"></script>
+</head>
+<body>
+<div aria-hidden="true" style="position:fixed;top:8px;left:12px;z-index:2147483647;pointer-events:none;font:700 44px/1.1 sans-serif;color:#fff;text-shadow:0 0 6px #000">SAMPLE<br><span style="font-size:13px">rune hand v3, code eddc1c9e, 12-26</span></div>
+  <iframe id="app" title="Stock input tester"></iframe>
+  <div id="pad" aria-hidden="true"></div>
+  <div id="lab">
+    <p id="binding-notice" role="status" hidden></p>
+    <p id="pill-notice" role="status" hidden></p>
+    <div id="dock" role="toolbar" aria-label="Hand controls" hidden>
+      <div id="shade" hidden></div>
+      <section hidden id="panel" class="glass" role="dialog" aria-labelledby="heading"></section>
+      <wa-button type="button" id="mini" class="preview-handle" appearance="plain" hidden data-dwell title="Tap, dwell, drag, or use arrow keys to move the preview" aria-label="Move hand preview"></wa-button>
+      <div id="pill" class="glass" role="group" aria-label="App toolbar">
+        <!-- A WA badge provides a start slot and native centring without
+             matching the bridge's leave-to-cancel button policy. The existing
+             floatingPanel owns drag and the shell owns keyboard activation. -->
+        <wa-badge id="grip" role="button" tabindex="0" variant="neutral" appearance="filled" pill
+          data-dwell aria-label="Move toolbar" title="Tap or dwell to choose a position, or drag">
+          <wa-icon slot="start" aria-hidden="true"></wa-icon>
+        </wa-badge>
+      </div>
+      <wa-button type="button" id="hand-switch" size="small" pill variant="neutral" appearance="filled" aria-pressed="false" hidden data-dwell><wa-icon slot="start" name="hand-tap-fill" library="phosphor" aria-hidden="true"></wa-icon><span></span></wa-button>
+      <div id="carry-shield" hidden>
+        <div id="carry-hint" class="glass" role="group" aria-label="Moving toolbar">
+          <span role="status">Move, then hold still to drop</span>
+          <wa-button id="carry-cancel" type="button" variant="neutral" data-dwell>Cancel</wa-button>
+        </div>
+      </div>
+      <wa-button type="button" variant="brand" id="resume-access" hidden data-dwell>Play</wa-button>
+      <div id="legacy-actions" hidden inert>
+        <wa-button id="fab" aria-label="Move or show hand status" aria-haspopup="dialog" aria-controls="fab-menu" aria-expanded="false">
+          <wa-icon slot="start" name="grip-lines" library="system" aria-hidden="true"></wa-icon>
+        </wa-button>
+        <wa-button id="mirror-toggle" aria-label="Camera view"><wa-icon slot="start" name="eye" library="system" aria-hidden="true"></wa-icon>Camera</wa-button>
+        <wa-button id="sound-toggle" aria-pressed="false" aria-label="Sound muted"><wa-icon slot="start" name="volume" library="system" aria-hidden="true"></wa-icon>Sound</wa-button>
+        <wa-button id="panel-toggle" aria-controls="sheet" aria-expanded="false" aria-label="Menu"><wa-icon slot="start" name="bars" library="system" aria-hidden="true"></wa-icon>Menu</wa-button>
+      </div>
+    </div>
+    <p id="fab-note" role="status" hidden></p>
+    <hand-controls id="fab-menu">
+      <div id="compact">
+        <wa-button id="menu-close" data-dwell appearance="outlined">Close</wa-button>
+      </div>
+      <div id="arm-cue" data-armed="false">
+        <strong id="arm-state" role="status">OFF</strong>
+        <span id="arm-message"></span>
+      </div>
+      <p id="fab-status"></p>
+    </hand-controls>
+    <section id="gesture-intro" role="region" aria-labelledby="gesture-intro-title" hidden>
+      <span id="practice-target" hidden>Menu</span>
+      <div id="practice-card">
+        <div class="practice-cue">
+          <span id="practice-symbol" aria-hidden="true"></span>
+          <div role="status" aria-live="polite" aria-atomic="true">
+            <span id="practice-counter"></span>
+            <h2 id="gesture-intro-title">Practice</h2>
+            <span id="practice-hint"></span>
+          </div>
+        </div>
+        <progress id="practice-remaining" max="1" value="1" aria-label="Hold time remaining" hidden></progress>
+        <div class="practice-actions">
+          <wa-button id="gesture-continue" class="shell-action" type="button" data-dwell>Skip</wa-button>
+          <wa-button id="gesture-next" hidden class="shell-action" variant="brand" type="button" data-dwell>Next</wa-button>
+        </div>
+        <wa-button id="gesture-stop" hidden class="shell-action" appearance="outlined" type="button">Camera off</wa-button>
+        
+      </div>
+    </section>
+    <section hidden id="tab-camera" aria-label="Camera paused">
+      <span id="tab-status" role="status" hidden></span>
+      <button id="tab-resume" type="button" aria-describedby="tab-status">Resume camera</button>
+      <button id="tab-dismiss" type="button" title="Keep camera off" aria-label="Keep camera off">×</button>
+    </section>
+
+    <section id="hud" aria-label="Start hand control">
+      <div class="welcome-brand">
+        <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3.2">
+          <path d="M6 26V14a9 9 0 1 1 9 9h-3V13a3 3 0 1 1 3 3"/>
+          <circle cx="26" cy="6" r="3.6" fill="#18a797" stroke="none"/>
+        </svg>
+        <span>Pose<span>Pointer</span></span>
+      </div>
+      <div class="anatomy">
+        <span id="opening-status" role="status" hidden></span>
+        <div id="tutorial-v2" role="img" ></div>
+        <button id="preview-motion" aria-controls="tutorial-v2" type="button" aria-label="Pause example" hidden>Ⅱ</button>
+      </div>
+      
+      <div class="welcome-copy">
+      <h1 id="start-title"></h1>
+      <p id="start-cut" hidden></p>
+      <script>
+        // The open app's own name and picture, before anything else loads, so no visitor sees another app's. The site build fills in the rows.
+        {
+          const rows = {"excalidraw": {"title": "Draw with your hands", "png": "../img/start/whiteboard.png", "back": "#fefefe", "alt": "An open hand turns to a point, draws a line, then opens to lift.", "cut": "Rough cut"}, "anatomy": {"title": "Hand anatomy", "png": "../img/start/anatomy.png", "back": "#0b1120", "alt": "Two hands open, point and close, first in natural colors, then in teaching colors.", "cut": "Rough cut"}, "range": {"title": "Hand range", "png": "../img/start/range.png", "back": "#191e27", "alt": "Both hands with a band for each finger that shows how far it bends.", "cut": ""}, "pop": {"title": "Balloon pop", "png": "../img/start/pop.png", "back": "#17343a", "alt": "A hand sweeps across the screen and pops the balloons it touches.", "cut": "Rough cut"}, "sculpt": {"title": "Sculpting", "png": "../img/start/sculpt.png", "back": "#323232", "alt": "A hand points at a clay head and shapes its face.", "cut": "Rough cut"}, "fluid": {"title": "Fluid colors", "png": "../img/start/fluid.png", "back": "#081932", "alt": "A hand sweeps across the screen and bright color flows behind it.", "words": "text", "cut": "Rough cut"}, "tracer": {"title": "Letter tracing", "png": "../img/start/tracer.png", "back": "#e2432f", "alt": "A computer-made hand follows the road of a big letter A and the letter fills in.", "cut": "Rough cut"}, "beatpad": {"title": "Music maker", "png": "../img/start/beatpad.png", "back": "#000000", "alt": "A hand points at a square of the note grid and adds a note to the tune.", "cut": "Rough cut"}};
+          const asked = new URLSearchParams(location.search), id = asked.get('tester'), row = Object.hasOwn(rows, id) ? rows[id] : rows.excalidraw;
+          const box = document.getElementById('tutorial-v2');
+          // A link made for somebody says so. words: the part of the address that brings the name into this app.
+          const name = row.words ? (asked.get(row.words) ?? '').split('\n').map(line => line.trim()).filter(Boolean).slice(0, 2).join(' ').slice(0, 60).trim() : '';
+          document.getElementById('start-title').textContent = row.title + (name && ' for ' + name);
+          document.title = row === rows.excalidraw ? 'PosePointer Whiteboard · Public beta' : row.title + ' · PosePointer';
+          if (row.png) box.style.setProperty('background-image', `url("${row.png}")`, 'important');
+          if (row.back) for (const plate of [box, box.parentElement]) plate.style.setProperty('background-color', row.back, 'important');
+          if (row.alt) box.setAttribute('aria-label', row.alt);
+          // How finished this app is ("Rough cut") and when this build was made: here, and on the bar while the app is open.
+          const [, day, hour, minute] = /^(\d{4}-\d{2}-\d{2})T(\d{2})(\d{2})Z /.exec(document.documentElement.dataset.version ?? '') ?? [];
+          const made = day ? ' · ' + new Date(`${day}T${hour}:${minute}Z`).toLocaleString('en-US', {month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'}) : '';
+          const mark = (place, app) => { place.hidden = !app.cut; place.textContent = app.cut ? app.cut + made : ''; };
+          mark(document.getElementById('start-cut'), row);
+          const small = document.createElement('small'), frame = document.getElementById('app');
+          small.id = 'app-cut'; document.getElementById('pill').append(small); mark(small, row);
+          frame.addEventListener('load', () => {
+            let folder; try { folder = frame.contentWindow.location.pathname.split('/').at(-2); } catch {}
+            const now = Object.hasOwn(rows, folder) ? rows[folder] : rows.excalidraw;
+            mark(small, now);
+            document.body.style.setProperty('--app-back', now.back ?? ''); // the strip beside the bar takes the app's own color
+          });
+        }
+      </script>
+      <p id="start-error" role="alert" hidden></p>
+      <header class="p2-actions">
+        <wa-button id="start" variant="brand" type="button" aria-describedby="start-note"><wa-icon slot="start" name="play" library="system" aria-hidden="true"></wa-icon><span id="start-label">Start camera</span></wa-button>
+      </header>
+      <div id="p2-secondary">
+        <wa-button id="settings" class="shell-action" appearance="plain" type="button" aria-label="Settings" aria-controls="sheet" aria-expanded="false" disabled inert><wa-icon slot="start" name="gear" library="system" aria-hidden="true"></wa-icon>Settings</wa-button>
+        <wa-button id="camera-free" class="shell-action" appearance="plain" type="button" disabled>Start without camera</wa-button>
+      </div>
+      <div class="welcome-meta">
+      <p id="p4-boot" role="status">Preparing the board…</p>
+      <p id="start-note" role="status">On this device only</p>
+      <p class="pwa-info"><a href="./privacy.html">Privacy</a> <a href="./credits.html" target="_blank" rel="noopener noreferrer">Credits</a> <span id="pwa-status" role="status"></span></p>
+      </div>
+      <p id="startup-help" role="status" aria-live="polite" aria-atomic="true" hidden>Preparing the board…</p>
+      <progress id="startup" aria-label="Startup progress" aria-describedby="startup-help" max="4" value="0" hidden></progress>
+      <button id="startup-cancel" class="shell-action" type="button" hidden>Cancel</button>
+      </div>
+    </section>
+    <section id="diagnostics" aria-label="Diagnostics" hidden>
+      <header><h2>Diagnostics</h2><wa-button id="close-diagnostics" class="shell-action" data-dwell type="button">Close</wa-button></header>
+      <p id="stamp"></p>
+      <div id="hud-camera"><p id="camera-status"></p></div>
+      <p id="cursor-diagnostics"></p>
+      <p id="status"></p>
+      <span id="stage-dots" hidden></span>
+      <p id="hand-words"></p>
+      <div id="stages" aria-label="Pipeline stages"></div>
+      <p id="stage-reason"></p>
+      <p id="legend"></p>
+      <p id="contacts"></p>
+      <p id="hint" hidden></p>
+    </section>
+    <section id="sheet" role="dialog" aria-labelledby="settings-title" hidden>
+      <header>
+        <h2 id="sheet-title"><span class="panel-grip"><wa-icon name="grip-lines" library="system" aria-hidden="true"></wa-icon></span><span id="settings-title">Settings</span></h2>
+        <wa-button id="sheet-size" data-dwell appearance="outlined" aria-label="Change Settings size">Size</wa-button>
+        <wa-button id="sheet-fold" data-dwell appearance="outlined" aria-label="Fold Settings" aria-controls="choices">
+          <wa-icon name="compress" library="system" aria-hidden="true"></wa-icon>
+        </wa-button>
+        <wa-button id="close" data-dwell appearance="outlined">Close</wa-button>
+      </header>
+      <div id="choices"></div>
+      <footer>
+        <wa-button id="sheet-up" data-dwell appearance="outlined" aria-label="Scroll Settings up">Up</wa-button>
+        <wa-button id="sheet-down" data-dwell appearance="outlined" aria-label="Scroll Settings down">Down</wa-button>
+        <wa-button id="back" data-dwell appearance="outlined" hidden>Back</wa-button>
+        <wa-button id="apply" data-dwell variant="brand" disabled>Apply and close</wa-button>
+      </footer>
+    </section>
+  </div>
+  <script>
+    {
+      const hero = document.getElementById("start");
+      const bar = document.getElementById("startup");
+      const root = document.documentElement;
+      const cancel = document.getElementById("startup-cancel");
+      const phase = document.getElementById("startup-help");
+      let queueDeadline;
+      const bootTimeout=setTimeout(()=>{
+        if (root.dataset.p1Ready || root.dataset.p1Queued || !root.hasAttribute("data-p4-boot")) return;
+        root.removeAttribute("data-p4-boot");
+        root.dataset.p1Expired="true";
+        hero.disabled=true;
+        document.getElementById("start-error").hidden=false;
+        document.getElementById("start-error").textContent="The board could not load. Reload this page to try again.";
+      },20000);
+      document.addEventListener("click", event => {
+        if (root.dataset.p1Ready || !event.isTrusted || event.button !== 0 || !event.composedPath().includes(hero)) return;
+        if (root.dataset.p1Queued || root.dataset.p1Expired) return;
+        root.dataset.p1Queued = "true";
+        queueDeadline = setTimeout(() => {
+          if (root.dataset.p1Ready || !root.dataset.p1Queued) return;
+          invalidate();
+          root.removeAttribute("data-p4-boot");
+          root.dataset.p1Expired = "true";
+          bar.hidden = true;
+          hero.disabled = true;
+          document.getElementById("start-error").hidden = false;
+          document.getElementById("start-error").textContent = "The board could not load. Reload this page to try again.";
+        }, 20000);
+        bar.value = 0;
+        phase.textContent = "Preparing the board…";
+        phase.hidden = bar.hidden = cancel.hidden = false;
+        cancel.focus({preventScroll:true});
+      }, true);
+      const invalidate = () => {
+        clearTimeout(queueDeadline);
+        if (root.dataset.p1Queued && !root.dataset.p1Ready) {
+          delete root.dataset.p1Queued;
+          phase.hidden = bar.hidden = cancel.hidden = true;
+        }
+      };
+      // The host takes over cancellation only after it accepts the queued launch.
+      cancel.addEventListener("click",event=>{
+        if (!event.isTrusted || root.dataset.p1Ready || !root.dataset.p1Queued) return;
+        invalidate();
+        hero.focus({preventScroll:true});
+      });
+      addEventListener("pagehide", invalidate);
+      document.addEventListener("visibilitychange", () => { if (document.hidden) invalidate(); });
+      import("./host.js").catch(() => import("./host.js?startupRetry=1")).catch(() => {
+        invalidate();
+        clearTimeout(bootTimeout);
+        root.removeAttribute("data-p4-boot");
+        bar.hidden = true;
+        hero.disabled = true;
+        document.getElementById("start-error").hidden = false;
+        document.getElementById("start-error").textContent = "The board could not load. Reload this page to try again.";
+      });
+    }
+  </script>
+  <script type="module" src="./pwa-register.js"></script>
+<div id="heart-play" hidden></div>
+ <section id="heart-coach" hidden aria-label="Hand practice"><div id="easy-guide"><img id="easy-example" alt="" width="96" height="96"><div><small id="easy-count"></small><strong id="heart-step" aria-live="polite"></strong><span id="easy-help"></span></div></div><div id="easy-actions"><button id="heart-never" type="button" role="switch" aria-checked="false" data-dwell><span>Don’t show again</span></button><button id="heart-skip" type="button" data-dwell>Skip</button><button id="heart-stop" type="button" data-dwell><span>Stop camera</span></button></div><small id="heart-pref-note" role="status" hidden></small></section>
+<div id="heart-complete" role="status" hidden>Practice complete. Your board is ready.</div>
+</body>
+</html>

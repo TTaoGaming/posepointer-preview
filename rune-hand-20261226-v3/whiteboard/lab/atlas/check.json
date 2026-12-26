@@ -1,0 +1,14 @@
+{
+ "awayMs": 500,
+ "jumpPalms": 1.5,
+ "triesApartDegrees": 5,
+ "samePersonMs": 60000,
+ "lateInARow": 5,
+ "why": {
+  "awayMs": "A hand that was not seen for this long may be someone else's when it is back. Time without camera pictures counts the same.",
+  "jumpPalms": "So may a hand that is suddenly this many palm lengths away.",
+  "triesApartDegrees": "The same tester measuring the same finger joint again with a goniometer stays within 4 to 5 degrees 95 percent of the time: Ellis and Bruton 2002, Clinical Rehabilitation 16(5):562-570, https://doi.org/10.1191/0269215502cr513oa. That was the middle joint of a splinted, healthy hand; for this camera no such number is known. Tries further apart are asked about.",
+  "samePersonMs": "Whoever is at the page may have changed since the last reading or typed number. After this long the next typed number is asked about.",
+  "lateInARow": "After this many readings in a row that came too late to press with, the page says that this device cannot press by hand. One late reading says nothing."
+ }
+}

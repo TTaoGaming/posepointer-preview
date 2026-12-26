@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAMPLE: rune bone hand</title>
+<link rel="stylesheet" href="whiteboard/vendor/webawesome/styles/webawesome.css">
+<script type="module" src="whiteboard/vendor/webawesome/components/button/button.js"></script>
+</head>
+<body>
+<main>
+<h1>SAMPLE</h1>
+<h2>Rune bone hand, version 3</h2>
+<p>Built 2026-12-26 from code eddc1c9e on core 70f6e53f. A test copy, not the published site. The camera stays on your device.</p>
+<p><wa-button id="rune" variant="brand" size="large">Try the rune hand</wa-button> <wa-button id="plain" size="large">Same page, plain bones</wa-button></p>
+<p>Press <b>Start camera</b>, allow the camera, and hold an open palm to switch your hand on. Point to paint. Close a fist to switch off.</p>
+<p>The carving follows the proposed Rosetta Serpent: one serpent to a hand, its head on the wrist, its body up and down each finger, runes cut between. The codes and small writing are a picture and are not proven readable.</p>
+<p>Not proven yet: speed on your screen, and how it reads from across a room. The Old Norse spelling is an AI draft that no runologist has checked.</p>
+<p>Hand bones: BodyParts3D, CC BY 4.0. <a href="whiteboard/credits.html">All credits</a></p>
+</main>
+<script>
+const open_ = (skin) => {
+  const key = 'posepointer.hand-appearance.v1';
+  let record = null;
+  try { record = JSON.parse(localStorage.getItem(key)); } catch {}
+  if (record?.version !== 1) record = { version: 1, colors: { Left: '#D6373F', Right: '#0072B2' }, cursor: null };
+  try { localStorage.setItem(key, JSON.stringify({ ...record, skin, wireframe: false })); } catch {}
+  location.href = 'whiteboard/?tester=fluid';
+};
+document.getElementById('rune').addEventListener('click', () => open_('hand-rune'));
+document.getElementById('plain').addEventListener('click', () => open_('bones-ivory'));
+</script>
+</body>
+</html>

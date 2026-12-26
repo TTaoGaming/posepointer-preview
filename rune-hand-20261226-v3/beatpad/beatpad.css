@@ -1,0 +1,21 @@
+/* BeepBox makes the sound and keeps the notes, out of sight. What shows is our note grid, one large Play button and one line of help.
+   All other commands are in the shared Menu. */
+html, body { margin: 0; height: 100%; overflow: hidden; background: #000; color: #fff; font: 600 20px/1.3 system-ui, sans-serif; user-select: none; -webkit-user-select: none; }
+/* Beside the page and not only hidden: some of BeepBox's own parts switch themselves visible again. */
+#beepboxEditorContainer { position: fixed; left: -2000px; top: 0; width: 800px; height: 600px; overflow: hidden; opacity: 0; visibility: hidden; pointer-events: none; }
+h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; } /* the name, for screen readers */
+/* The shell keeps its camera window in the top right corner and tells how large it is. The grid stays clear of it. */
+#top { --tall: max(84px, var(--camera-h, 0px)); position: fixed; left: 0; top: 0; right: var(--camera-w, 0px); height: var(--tall); display: flex; align-items: center; gap: 16px; padding: 0 12px; box-sizing: border-box; }
+#grid { position: fixed; left: 0; right: 0; top: max(84px, var(--camera-h, 0px)); bottom: 0; width: 100%; height: calc(100% - max(84px, var(--camera-h, 0px))); touch-action: none; }
+#play { flex: none; display: flex; align-items: center; justify-content: center; gap: 10px; min-width: 132px; height: 64px; padding: 0 20px; border: 0; border-radius: 20px; background: #0968d8; color: #fff; font: inherit; cursor: pointer; }
+#play:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+#play i { width: 28px; height: 28px; background: currentColor; mask: url(icons/play-fill.svg) center / contain no-repeat; -webkit-mask: url(icons/play-fill.svg) center / contain no-repeat; }
+#play[aria-pressed=true] i { mask-image: url(icons/stop-fill.svg); -webkit-mask-image: url(icons/stop-fill.svg); }
+#hint { margin: 0; min-width: 0; text-wrap: balance; pointer-events: none; }
+@media (max-width: 480px) { html, body { font-size: 17px; } #play { min-width: 0; padding: 0 16px; } #top { gap: 12px; } }
+/* A phone on its side: Play and the help stand left of the grid, so the rows stay tall. */
+@media (max-height: 480px) {
+  #top { right: auto; width: 132px; height: 100%; flex-direction: column; justify-content: center; font-size: 16px; text-align: center; }
+  #play { min-width: 0; width: 108px; padding: 0; }
+  #grid { left: 132px; right: var(--camera-w, 0px); top: 0; width: calc(100% - 132px - var(--camera-w, 0px)); height: 100%; }
+}

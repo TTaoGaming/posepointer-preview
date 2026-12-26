@@ -1,0 +1,24 @@
+{
+ "name": "Hand anatomy",
+ "short_name": "Hand anatomy",
+ "id": "/anatomy/",
+ "start_url": "../whiteboard/?tester=anatomy",
+ "scope": "../",
+ "display": "standalone",
+ "background_color": "#0b1120",
+ "theme_color": "#0b1120",
+ "icons": [
+  {
+   "src": "/whiteboard/pwa/posepointer-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/whiteboard/pwa/posepointer-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+Pictures, characters, materials: our own, painted by art.js when the page loads. No image files.
+Letter shapes and stroke order: our own, in game.json.
+Sounds: our own, made live by sound.js. No recordings.
+Lettering on buttons: Fredoka 700, Copyright The Fredoka Project Authors,
+  SIL Open Font License 1.1 (font/OFL.txt), from the npm package @fontsource/fredoka.
+Program code: our own. No libraries.
+Start pictures (site/img/start/tracer.*) and tile.jpg: made from this app's own screen with a computer-made hand.

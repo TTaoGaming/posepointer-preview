@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-version="2026-12-26T1222Z eddc1c9"><head><meta charset="utf-8">
+<!-- This page reads a camera, so the browser itself refuses to send anything to another site. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob:; media-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hand range | PosePointer</title><link rel="icon" href="../whiteboard/pwa/posepointer-192.png">
+<link rel="manifest" href="../range/manifest.webmanifest">
+<script src="../door.js"></script>
+<script type="module" src="../offline.js"></script>
+<link rel="stylesheet" href="../whiteboard/lab/atlas/results.css"><link rel="stylesheet" href="goniometer.css"><link rel="stylesheet" href="dash.css"></head>
+<body data-screen="start">
+<header><h1>Hand range</h1><span id="stamp"></span><span id="more"></span><nav id="tabs" aria-label="Screens"></nav></header>
+<main id="stage">
+  <canvas id="hands" aria-label="The hand model, both hands"></canvas><canvas id="points" aria-hidden="true"></canvas>
+  <video id="cam" playsinline muted hidden></video>
+  <!-- a five-second clip: put its address in data-src. It shows only once it has loaded, and nothing waits for it. -->
+  <img id="how" alt="Hands opening and closing" data-src="" hidden>
+  <p id="cue" role="status"></p>
+</main>
+<section id="ready"><h2>Choose a check, then start</h2><div id="checks"></div><div id="begin" class="row"></div></section>
+<section id="live" aria-label="Each finger as it curls"></section>
+<section id="readout" aria-label="How far each finger moved"></section>
+<section id="dash" aria-label="Both hands at a glance"></section>
+<section id="dates" aria-label="Two dates side by side"></section>
+<nav id="dock" class="row"></nav>
+<footer><p id="said" role="status"></p><p>A useful approximation from an ordinary camera. For clinical-grade measurements, use a goniometer or specialist equipment. We keep no copy.</p></footer>
+<section id="close" aria-label="One finger" hidden></section>
+<section id="clinic" aria-label="Therapist readings" hidden></section>
+<section id="results" aria-label="Clinic readings" hidden></section>
+<script type="module" src="app.mjs"></script>
+</body></html>

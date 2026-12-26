@@ -1,0 +1,30 @@
+<!doctype html><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self' blob: data:; script-src 'self' 'wasm-unsafe-eval' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline'; connect-src 'self' blob: data:; font-src 'self' data:; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"><title>Excalidraw (stock npm 0.18.1) mount page</title><style>html,body{margin:0;height:100%}</style><link rel="stylesheet" href="dist/app.css"><div id="root"></div><script>// This receiver bundles all 230 Excalidraw font files. The stock font
+// registrar also appends an optional remote copy for every local URL.
+(()=>{
+  const base=new URL("assets/",document.baseURI).href;
+  window.EXCALIDRAW_ASSET_PATH=base;
+  const Native=window.FontFace;
+  if(!Native)return;
+  const prefix="url("+base;
+  const fallback="https://esm.sh/@excalidraw/excalidraw@0.18.1/dist/prod/";
+  const format=") format('woff2')";
+  let scheduled=false;
+  function restore(){if(window.FontFace===local)window.FontFace=Native}
+  const local=new Proxy(Native,{construct(ctor,args,receiver){
+    const src=args[1];
+    if(typeof src==="string" && src.startsWith(prefix)){
+      const name=src.slice(prefix.length,src.indexOf(")",prefix.length));
+      const first=prefix+name+format;
+      if(/^fonts\/[\w-]+\/[\w.-]+\.woff2$/.test(name) &&
+         src===first+", url("+fallback+name+format){
+        args[1]=first;
+        if(!scheduled){scheduled=true;queueMicrotask(restore)}
+      }
+    }
+    return Reflect.construct(ctor,args,receiver);
+  }});
+  window.FontFace=local;
+  window.addEventListener("pagehide",restore,{once:true});
+  window.addEventListener("load",()=>setTimeout(restore,3000),{once:true});
+})();
+</script><script type="module" src="dist/app.js"></script>

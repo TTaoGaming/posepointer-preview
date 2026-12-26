@@ -1,0 +1,414 @@
+{
+ "about": "Packs: one press wears several choices named here; change and strength go over the theme's. Rotation: the seconds offered for changing by itself, through the starred packs or all of them. Every look, word and input setting of Fluid colors that is ours. script.js is the stock app and keeps its own settings; each theme, style and level names only the stock settings it changes, and they are laid over the stock ones in that order: theme, style, level. colors: what a theme paints with, in place of the stock app's random colors; ground: the background. feel: how a hand's movement turns into paint, counted in palms of that hand, so near and far count the same. ours: what neither the hands nor the choices need, each with its switch: a quiet current when nobody is there; lighter paint on a slow device; paint that keeps its speed there too.",
+ "startTheme": "tide",
+ "startStyle": "stock",
+ "themes": {
+  "rainbow": {
+   "label": "Rainbow",
+   "ground": "#000000",
+   "swatch": [
+    "#FF3B5C",
+    "#3DF07A",
+    "#4A6BFF"
+   ],
+   "strength": 0.7,
+   "change": {
+    "SUNRAYS": false,
+    "BLOOM_INTENSITY": 0.5
+   }
+  },
+  "tide": {
+   "label": "Tide",
+   "ground": "#04203D",
+   "colors": [
+    "#16C8FF",
+    "#2F55FF",
+    "#19F0C8",
+    "#FF6A48"
+   ],
+   "change": {
+    "CURL": 2,
+    "SPLAT_RADIUS": 0.3,
+    "DENSITY_DISSIPATION": 0.45,
+    "VELOCITY_DISSIPATION": 0.1,
+    "BLOOM": false,
+    "SUNRAYS": false,
+    "SHADING": false
+   }
+  },
+  "ember": {
+   "label": "Ember",
+   "ground": "#0E0304",
+   "colors": [
+    "#FF2A1C",
+    "#FF7A12",
+    "#FFC02E"
+   ],
+   "change": {
+    "CURL": 30,
+    "SPLAT_RADIUS": 0.14,
+    "DENSITY_DISSIPATION": 1.3,
+    "BLOOM_INTENSITY": 0.6,
+    "BLOOM_THRESHOLD": 0.5,
+    "SUNRAYS_WEIGHT": 1.0
+   },
+   "strength": 0.9
+  },
+  "neon": {
+   "label": "Neon",
+   "ground": "#07020F",
+   "colors": [
+    "#FF1FD8",
+    "#1BFFA0",
+    "#7A3BFF",
+    "#F4FF3A"
+   ],
+   "change": {
+    "CURL": 45,
+    "SPLAT_RADIUS": 0.2,
+    "BLOOM_INTENSITY": 0.6,
+    "BLOOM_THRESHOLD": 0.45,
+    "SUNRAYS": false,
+    "DENSITY_DISSIPATION": 1.3
+   },
+   "strength": 0.8
+  },
+  "forest": {
+   "label": "Forest",
+   "ground": "#02120B",
+   "colors": [
+    "#22E06A",
+    "#0FB59A",
+    "#B6E62E"
+   ],
+   "change": {
+    "CURL": 50,
+    "SPLAT_RADIUS": 0.08,
+    "DENSITY_DISSIPATION": 0.5,
+    "BLOOM": false,
+    "SUNRAYS": false
+   },
+   "strength": 1.9
+  },
+  "sunset": {
+   "label": "Sunset",
+   "ground": "#2B0B3A",
+   "colors": [
+    "#FF5A36",
+    "#FF2F86",
+    "#8C3BFF",
+    "#FFB52E"
+   ],
+   "change": {
+    "SPLAT_RADIUS": 1.0,
+    "CURL": 6,
+    "DENSITY_DISSIPATION": 1.9,
+    "BLOOM_INTENSITY": 0.35,
+    "SUNRAYS": false,
+    "SHADING": false
+   },
+   "strength": 0.6
+  },
+  "pearl": {
+   "label": "Pearl",
+   "ground": "#171238",
+   "colors": [
+    "#3D7BFF",
+    "#D94FD0",
+    "#22C7B8"
+   ],
+   "change": {
+    "SPLAT_RADIUS": 0.6,
+    "CURL": 3,
+    "DENSITY_DISSIPATION": 0.7,
+    "BLOOM": false,
+    "SUNRAYS": false
+   },
+   "strength": 0.75
+  },
+  "paper": {
+   "label": "Paper",
+   "ground": "#F7F2E8",
+   "light": true,
+   "colors": [
+    "#E5243B",
+    "#0B63E5",
+    "#F2A100",
+    "#12936A"
+   ],
+   "change": {
+    "BLOOM": false,
+    "SUNRAYS": false,
+    "CURL": 16,
+    "DENSITY_DISSIPATION": 0.9
+   },
+   "strength": 2.6
+  }
+ },
+ "styles": {
+  "stock": {
+   "label": "Fluid",
+   "detail": "As the stock app moves"
+  },
+  "smoke": {
+   "label": "Smoke",
+   "detail": "Soft and wide",
+   "change": {
+    "SPLAT_RADIUS": 0.7,
+    "SPLAT_FORCE": 3200,
+    "CURL": 5,
+    "DENSITY_DISSIPATION": 1.3,
+    "VELOCITY_DISSIPATION": 0.8,
+    "SHADING": false
+   }
+  },
+  "swirl": {
+   "label": "Swirl",
+   "detail": "Fast curls",
+   "change": {
+    "SPLAT_RADIUS": 0.18,
+    "SPLAT_FORCE": 7600,
+    "CURL": 50,
+    "DENSITY_DISSIPATION": 0.7,
+    "VELOCITY_DISSIPATION": 0.1
+   }
+  },
+  "ribbon": {
+   "label": "Ribbon",
+   "detail": "Slow calm trails",
+   "change": {
+    "SPLAT_RADIUS": 0.12,
+    "SPLAT_FORCE": 1500,
+    "CURL": 0,
+    "DENSITY_DISSIPATION": 0.45,
+    "VELOCITY_DISSIPATION": 1.6
+   }
+  }
+ },
+ "startLevel": "light",
+ "levels": {
+  "full": {
+   "label": "Full",
+   "change": {
+    "MOST_SHARP": 2,
+    "LOGO_EVERY": 1
+   }
+  },
+  "middle": {
+   "label": "Middle",
+   "change": {
+    "DYE_RESOLUTION": 512,
+    "MOST_SHARP": 1.25,
+    "LOGO_EVERY": 1,
+    "SUNRAYS": false
+   }
+  },
+  "light": {
+   "label": "Light",
+   "change": {
+    "SIM_RESOLUTION": 96,
+    "DYE_RESOLUTION": 256,
+    "PRESSURE_ITERATIONS": 12,
+    "MOST_SHARP": 0.8,
+    "LOGO_EVERY": 3,
+    "BLOOM": false,
+    "SUNRAYS": false
+   }
+  }
+ },
+ "mostStep": 0.033,
+ "menuPaceMs": 100,
+ "feel": {
+  "palm": {
+   "normal": 0.18,
+   "least": 0.5,
+   "most": 2.5
+  },
+  "smoothMs": 90,
+  "fullSpeed": 7,
+  "thin": 0.55,
+  "thick": 1.2,
+  "faint": 0.9,
+  "strong": 1.0,
+  "fullFlick": 55,
+  "flickMs": 160,
+  "flickPush": 0.9,
+  "flickPaint": 0.35,
+  "between": [
+   12,
+   110
+  ],
+  "dabGap": 0.05,
+  "mostDabs": 8,
+  "recolorMs": 900,
+  "force": 0.33,
+  "fullDab": 0.009
+ },
+ "ours": {
+  "idle": true,
+  "lighter": true,
+  "trueTime": true
+ },
+ "idle": {
+  "afterMs": 5000,
+  "aroundMs": 17000,
+  "reach": 0.33
+ },
+ "logo": {
+  "about": "offered: the effects a person can pick, in this order; the first way to sell or give away an effect is to change this list. An effect is a file of its own in effects/ with a line in effects here. letters: the kinds of letters for words. sizes: how much of the screen.",
+  "sample": "PosePointer",
+  "startEffect": "metal",
+  "startLetters": "round",
+  "startSize": "medium",
+  "pictures": false,
+  "offered": [
+   "melt",
+   "glow",
+   "block",
+   "stone",
+   "glass",
+   "neon",
+   "metal",
+   "dots"
+  ],
+  "effects": {
+   "melt": {
+    "label": "Melt",
+    "detail": "Smears, then gathers again"
+   },
+   "glow": {
+    "label": "Glow",
+    "detail": "Color pours out of it"
+   },
+   "block": {
+    "label": "Block",
+    "detail": "Thick letters that stand out"
+   },
+   "window": {
+    "label": "Window",
+    "detail": "Color only inside it"
+   },
+   "stone": {
+    "label": "Stone",
+    "detail": "Color flows around it"
+   },
+   "glass": {
+    "label": "Glass",
+    "detail": "Bends the color below"
+   },
+   "neon": {
+    "label": "Neon",
+    "detail": "A lit outline"
+   },
+   "metal": {
+    "label": "Metal",
+    "detail": "Poured gold"
+   },
+   "dots": {
+    "label": "Dots",
+    "detail": "A sign of little lights"
+   }
+  },
+  "letters": {
+   "clean": {
+    "label": "Clean",
+    "file": "outfit-800.woff2",
+    "weight": 800,
+    "tight": -0.02
+   },
+   "round": {
+    "label": "Round",
+    "file": "fredoka-700.woff2",
+    "weight": 700,
+    "tight": 0
+   },
+   "wide": {
+    "label": "Wide",
+    "file": "unbounded-800.woff2",
+    "weight": 800,
+    "tight": -0.02,
+    "line": 1.06
+   }
+  },
+  "sizes": {
+   "small": {
+    "label": "Small",
+    "size": 0.36
+   },
+   "medium": {
+    "label": "Medium",
+    "size": 0.52
+   },
+   "large": {
+    "label": "Large",
+    "size": 0.7
+   }
+  },
+  "mostWide": 0.88,
+  "barRoom": 96,
+  "melt": {
+   "layer": 512,
+   "gather": 5.0,
+   "fade": 1.5,
+   "still": 70
+  }
+ },
+ "slow": {
+  "about": "ms: pictures slower than this make the paint lighter. quickMs: only below this a heavier level is tried. holds: how much longer the hand may take between two readings after the step.",
+  "maxGapMs": 700,
+  "ms": 30,
+  "quickMs": 20,
+  "pictures": 8,
+  "readings": 5,
+  "holds": 1.1,
+  "overMs": 1200,
+  "restMs": 400
+ },
+ "sound": {
+  "hz": 164,
+  "span": 110,
+  "gain": 0.035,
+  "attack": 0.05,
+  "release": 0.19
+ },
+ "hint": {
+  "backMs": 3000
+ },
+ "words": {
+  "title": "Fluid colors",
+  "hint": "Move your hand to make color flow",
+  "venueHint": "Raise your hand and paint with color",
+  "style": "Style",
+  "sound": "Sound",
+  "clear": "Clear",
+  "noDrawing": "This browser cannot draw the colors. Try another browser.",
+  "stopped": "The colors stopped. Reload the page to start again.",
+  "notLoaded": "The colors did not load. Reload the page to try again.",
+  "theme": "Theme",
+  "logo": "Logo",
+  "noLogo": "None",
+  "sampleLogo": "PosePointer",
+  "sampleShort": "Sample",
+  "ownLogo": "Your own",
+  "effect": "Effect",
+  "packs": "Packs",
+  "ownMix": "Your mix",
+  "favorite": "★ Favorite",
+  "pickFirst": "Pick a pack first",
+  "rotate": "Rotate",
+  "off": "Off"
+ },
+ "splashes": 8,
+ "packs": {
+  "glass": { "label": "Glass", "theme": "rainbow", "style": "stock", "effect": "glass", "letters": "round", "size": "medium", "strength": 0.8, "change": { "SUNRAYS": false, "BLOOM_INTENSITY": 0.35 } },
+  "solid": { "label": "Solid", "theme": "sunset", "style": "stock", "effect": "stone", "letters": "clean", "size": "medium", "strength": 0.9, "change": { "SUNRAYS": false, "BLOOM_INTENSITY": 0.4 } },
+  "neon": { "label": "Neon", "theme": "neon", "style": "stock", "effect": "neon", "letters": "round", "size": "medium", "strength": 0.45, "change": { "SUNRAYS": false, "BLOOM": false } },
+  "ink": { "label": "Ink", "theme": "paper", "style": "stock", "effect": "melt", "letters": "wide", "size": "medium", "strength": 1.6, "change": { "DENSITY_DISSIPATION": 1.8 } },
+  "ember": { "label": "Ember", "theme": "ember", "style": "stock", "effect": "glow", "letters": "clean", "size": "medium", "strength": 0.35, "change": { "SUNRAYS": false, "BLOOM_INTENSITY": 0.45 } },
+  "gold": { "label": "Gold", "theme": "tide", "style": "stock", "effect": "metal", "letters": "wide", "size": "medium", "strength": 0.8, "change": { "SUNRAYS": false, "BLOOM_INTENSITY": 0.4 } },
+  "lights": { "label": "Lights", "theme": "forest", "style": "stock", "effect": "dots", "letters": "round", "size": "medium", "strength": 1.7, "change": { "SUNRAYS": false, "BLOOM_INTENSITY": 0.6, "BLOOM_THRESHOLD": 0.4 } },
+  "block": { "label": "Block", "theme": "pearl", "style": "stock", "effect": "block", "letters": "round", "size": "medium", "strength": 0.9, "change": { "SUNRAYS": false, "BLOOM_INTENSITY": 0.35 } }
+ },
+ "startPack": "gold",
+ "rotation": { "choices": [15, 30, 60, 300], "venueSeconds": 30, "fadeMs": 1500 }
+}

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en" data-version="2026-12-26T1222Z eddc1c9">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Letter tracing | PosePointer</title>
+<link rel="icon" href="../whiteboard/pwa/posepointer-192.png">
+<link rel="manifest" href="../tracer/manifest.webmanifest">
+<script src="../door.js"></script>
+<script type="module" src="../offline.js"></script>
+<script src="../kit/kit.js" data-app="tracer" data-label="Letter tracing" data-work="{&quot;read&quot;: &quot;storage&quot;, &quot;keys&quot;: &quot;tracer.&quot;}"></script>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="game.js"></script>
+</head>
+<body>
+<canvas id="view" aria-label="A letter to trace"></canvas>
+<main id="title" class="screen" hidden>
+  <h1 class="unseen">Feltabet</h1>
+  <button id="b-letters" class="big side"><span></span></button>
+  <button id="b-play" class="big play"><span></span></button>
+  <button id="b-hand" class="big side"><span></span></button>
+</main>
+<nav id="tray" class="screen" aria-label="Letters" hidden></nav>
+<section id="rest" class="screen" hidden>
+  <p></p>
+  <button id="b-rest" class="big side"><span></span></button>
+  <button id="b-more" class="big side"><span></span></button>
+</section>
+<button id="b-small" class="small"></button>
+</body>
+</html>
