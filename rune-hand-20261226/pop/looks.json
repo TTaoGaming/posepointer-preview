@@ -1,0 +1,32 @@
+{
+  "name": "BALLOON POP",
+  "start": { "look": "balloons", "colors": "night" },
+  "looks": {
+    "balloons": {
+      "label": "Balloon pop", "touch": true, "trail": 420, "art": "balloon", "ground": { "night": "sky", "day": "sky", "calm": "flat" }, "bad": "cactus", "cut": "pup",
+      "items": [["round", "red"], ["round", "blue"], ["long", "green"], ["star", "yellow"], ["flower", "purple"], ["heart", "red"], ["ring", "orange"], ["heart", "pink"]],
+      "start": ["round", "red"], "buttons": [["round", "blue"], ["round", "green"]], "medals": [["ring", "orange"], ["heart", "red"], ["flower", "purple"], ["star", "yellow"]],
+      "burst": { "rubber": [5, 7], "dots": [12, 16], "string": true }
+    }
+  },
+  "colors": {
+    "night": {
+      "label": "Lantern night", "ground": ["#173F45", "#0E2A30", "#2B5F5C"],
+      "paint": { "red": "#F0344B", "orange": "#FF8A1F", "yellow": "#FFD43A", "green": "#4CB944", "blue": "#3FA9E0", "purple": "#8E57D8", "pink": "#FF3D8B" },
+      "outline": null, "rim": "#ffe9c0", "blade": ["#ffffff", "#7DF3FF", null], "words": "#FFE7A8", "plain": "#fff6d8", "wordEdge": "#0a2025", "danger": "#FF3B30",
+      "glow": true, "shake": true, "rays": true, "stains": true, "spin": true, "pulse": true, "scraps": 1, "music": 1, "cutLevel": 1
+    },
+    "day": {
+      "label": "Bright day", "ground": ["#8FD0EE", "#D7F0F7", "#F6E7C6"],
+      "paint": { "red": "#C4161C", "orange": "#D43A00", "yellow": "#FFC400", "green": "#1F7A33", "blue": "#0B5E8A", "purple": "#5B2E9E", "pink": "#C2185B" },
+      "outline": ["#10324A", 0.008], "rim": null, "blade": ["#ffffff", "#1FA8E0", "#10324A"], "words": "#10324A", "plain": "#10324A", "wordEdge": "#ffffff", "danger": "#C4161C",
+      "glow": false, "shake": true, "rays": true, "stains": true, "spin": true, "pulse": true, "scraps": 1, "music": 1, "cutLevel": 1
+    },
+    "calm": {
+      "label": "Calm", "ground": ["#07090C", "#07090C", "#07090C"],
+      "paint": { "red": "#FFB454", "orange": "#FFB454", "yellow": "#FFE14D", "green": "#7CF29A", "blue": "#5CE1FF", "purple": "#D7B3FF", "pink": "#D7B3FF" },
+      "outline": ["#ffffff", 0.014, "#07090C", 0.004], "rim": null, "blade": ["#ffffff", "#FFE14D", null], "words": "#ffffff", "plain": "#ffffff", "wordEdge": "#07090C", "danger": "#FFA59D",
+      "glow": false, "shake": false, "rays": false, "stains": false, "spin": false, "pulse": false, "scraps": 4, "music": 0, "cutLevel": 0.5
+    }
+  }
+}

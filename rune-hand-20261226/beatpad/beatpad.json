@@ -1,0 +1,29 @@
+{
+ "about": "Music maker settings. One file: the preset in use, then 2 to 4 presets. A sound is the name of one of BeepBox's own instrument presets. A tune note is [row, first beat, beats long]; row counts half steps up from the bottom row of the grid (0) to the top (12). In look, stay is how far past its square a press may go before the note moves on, in squares. In file, rounds is how often the tune is played in the sound file. Saved work is kept under the storage key prefix below, never under BeepBox's own names.",
+ "use": "bells",
+ "storagePrefix": "beatpad:",
+ "grid": {"beats": 8, "octaves": 1, "scale": "easy :)", "layout": "long"},
+ "look": {"back": "#000000", "square": "#35353d", "home": "#4b4b74", "playing": "#6c6c7a", "note": "#92f7ff", "sounding": "#ffffff", "held": "#ffffff", "gap": 4, "corner": 10, "line": 4, "stay": 0.2},
+ "words": {"first": "Point at a square to add a note.", "play": "Now press Play.", "full": "This column is full. Take a note out first.", "stop": "Stop", "start": "Play"},
+ "file": {"name": "music-maker.wav", "rounds": 4, "samplesPerSecond": 48000},
+ "presets": {
+  "bells": {
+   "label": "Bells",
+   "tempo": 110,
+   "sounds": ["music box 1", "kalimba", "marimba", "flute"],
+   "tune": [[0, 0, 1], [0, 1, 1], [7, 2, 1], [7, 3, 1], [9, 4, 1], [9, 5, 1], [7, 6, 2]]
+  },
+  "piano": {
+   "label": "Piano",
+   "tempo": 120,
+   "sounds": ["bright piano", "glockenspiel", "steel guitar", "harp"],
+   "tune": [[4, 0, 1], [2, 1, 1], [0, 2, 1], [2, 3, 1], [4, 4, 1], [4, 5, 1], [4, 6, 2]]
+  },
+  "retro": {
+   "label": "Retro",
+   "tempo": 140,
+   "sounds": ["square wave", "triangle wave", "square lead"],
+   "tune": [[0, 0, 1], [4, 1, 1], [7, 2, 1], [12, 3, 1], [7, 4, 1], [4, 5, 1], [0, 6, 2]]
+  }
+ }
+}

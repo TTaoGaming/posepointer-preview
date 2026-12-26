@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" data-version="2026-12-26T1017Z 6c75ff6">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline'; worker-src 'self' blob:; form-action 'none'">
+<link rel="icon" href="../whiteboard/pwa/posepointer-192.png">
+<link rel="manifest" href="../beatpad/manifest.webmanifest">
+<script src="../door.js"></script>
+<script type="module" src="../offline.js"></script>
+<script src="../kit/kit.js" data-app="beatpad" data-label="Music maker" data-work="{&quot;read&quot;: &quot;page&quot;, &quot;clears&quot;: [&quot;Clear&quot;], &quot;files&quot;: [{&quot;label&quot;: &quot;Sound file&quot;, &quot;end&quot;: &quot;wav&quot;, &quot;call&quot;: &quot;posePointerPage.saveSound&quot;}]}"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Music maker</title>
+<link rel="stylesheet" href="beatpad.css">
+</head>
+<body>
+<h1>Music maker</h1>
+<div id="top"><button id="play" type="button" aria-pressed="false"><i aria-hidden="true"></i><span>Play</span></button><p id="hint" role="status"></p></div>
+<canvas id="grid" role="img" aria-label="Note grid. Higher rows are higher notes; time runs from left to right."></canvas>
+<div id="beepboxEditorContainer" inert aria-hidden="true"></div>
+<script>
+// BeepBox can hand a song to other sites (short links, players). Here nothing leaves the page.
+window.open = () => null;
+addEventListener('click', event => { const link = event.target.closest?.('a[href]'); if (link && !/^(blob|data):/.test(link.href) && new URL(link.href).origin !== location.origin) event.preventDefault(); }, true);
+</script>
+<script src="sound-code.js"></script>
+<script src="grid.js"></script>
+<script src="beatpad.js"></script>
+</body>
+</html>

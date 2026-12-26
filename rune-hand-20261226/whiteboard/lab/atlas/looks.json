@@ -1,0 +1,8 @@
+{
+ "start": "natural",
+ "note": "One entry per colour mode. A layer left out keeps its own chart colour. Natural follows general anatomy descriptions of fresh tissue, not a sampled specimen.",
+ "looks": {
+  "natural": {"label": "Natural", "layers": {"bones": "#d8c7a0", "muscles": "#8f2f2b", "tendons": "#e3e8e8", "ligaments": "#9fb0a4", "pulleys": "#8fb3b8", "nerves": "#f0dc7a", "arteries": "#a92330", "veins": "#46518c"}},
+  "teaching": {"label": "Teaching", "layers": {}}
+ }
+}
