@@ -1,0 +1,6 @@
+Balloon pop was made for PosePointer. Its code, pictures and sounds are original to this project.
+| Part | Where it comes from | Licence |
+|---|---|---|
+| Balloons, cactus and backgrounds (looks.js, looks.json) | drawn by code as the game runs | own work |
+| Sounds and music | made in sound.js as the game runs | own work |
+| Lettering (font/lilita.woff2) | Lilita One, Google Fonts | SIL Open Font Licence 1.1, see font/OFL.txt |

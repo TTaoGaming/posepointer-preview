@@ -1,0 +1,146 @@
+{
+ "region": "hand",
+ "note": "Standard names marked \"right, checked\" by someone other than the writer in the N1 name check (12-23). Only these are quizzed.",
+ "sets": [
+  {
+   "key": "full",
+   "label": "Full",
+   "layers": [
+    "bones",
+    "muscles",
+    "tendons",
+    "nerves",
+    "arteries",
+    "veins"
+   ]
+  },
+  {
+   "key": "bones",
+   "label": "Bones",
+   "layers": [
+    "bones"
+   ]
+  },
+  {
+   "key": "muscles",
+   "label": "Muscles",
+   "layers": [
+    "muscles"
+   ]
+  },
+  {
+   "key": "tendons",
+   "label": "Tendons",
+   "layers": [
+    "tendons"
+   ]
+  },
+  {
+   "key": "nerves",
+   "label": "Nerves",
+   "layers": [
+    "nerves"
+   ]
+  },
+  {
+   "key": "blood",
+   "label": "Blood supply",
+   "layers": [
+    "arteries",
+    "veins"
+   ]
+  }
+ ],
+ "names": [
+  "Abductor digiti minimi",
+  "Abductor pollicis brevis",
+  "Adductor pollicis, oblique head",
+  "Adductor pollicis, transverse head",
+  "Annular pulley A1",
+  "Annular pulley A1 of the thumb",
+  "Annular pulley A2",
+  "Annular pulley A2 of the thumb",
+  "Annular pulley A3",
+  "Annular pulley A4",
+  "Annular pulley A5",
+  "Basilic vein",
+  "Capitate",
+  "Collateral ligaments, DIP joint",
+  "Collateral ligaments, MCP joint",
+  "Cruciform pulley C1",
+  "Cruciform pulley C2",
+  "Cruciform pulley C3",
+  "Deep palmar arch",
+  "Deep palmar venous arch",
+  "Distal phalanx of index finger",
+  "Distal phalanx of little finger",
+  "Distal phalanx of middle finger",
+  "Distal phalanx of ring finger",
+  "Distal phalanx of thumb",
+  "Dorsal carpal branch of radial artery",
+  "Dorsal carpal branch of ulnar artery",
+  "Dorsal digital arteries (set)",
+  "Dorsal metacarpal arteries (set)",
+  "Dorsal venous network of hand",
+  "Flexor digiti minimi brevis",
+  "Flexor pollicis brevis, superficial head",
+  "Hamate",
+  "Lunate",
+  "Median antebrachial vein",
+  "Median nerve",
+  "Middle phalanx of index finger",
+  "Middle phalanx of little finger",
+  "Middle phalanx of middle finger",
+  "Middle phalanx of ring finger",
+  "Oblique pulley of the thumb",
+  "Opponens digiti minimi",
+  "Opponens pollicis",
+  "Palmar digital artery, outer side of little finger",
+  "Palmar metacarpal arteries",
+  "Palmar metacarpal vein",
+  "Pisiform",
+  "Princeps pollicis artery",
+  "Proper palmar digital artery of index finger, medial",
+  "Proper palmar digital artery of little finger, lateral",
+  "Proper palmar digital artery of middle finger, lateral",
+  "Proper palmar digital artery of middle finger, medial",
+  "Proper palmar digital artery of ring finger, lateral",
+  "Proper palmar digital artery of ring finger, medial",
+  "Proper palmar digital nerve of index finger, middle finger side",
+  "Proper palmar digital nerve of index finger, thumb side",
+  "Proper palmar digital nerve of little finger, outer side",
+  "Proper palmar digital nerve of little finger, ring finger side",
+  "Proper palmar digital nerve of middle finger, index finger side",
+  "Proper palmar digital nerve of middle finger, ring finger side",
+  "Proper palmar digital nerve of ring finger, little finger side",
+  "Proper palmar digital nerve of ring finger, middle finger side",
+  "Proper palmar digital nerve of thumb, index side",
+  "Proper palmar digital nerve of thumb, outer side",
+  "Proximal phalanx of index finger",
+  "Proximal phalanx of little finger",
+  "Proximal phalanx of middle finger",
+  "Proximal phalanx of ring finger",
+  "Proximal phalanx of thumb",
+  "Radial vein",
+  "Radialis indicis artery",
+  "Radius",
+  "Recurrent branch of the median nerve",
+  "Scaphoid",
+  "Superficial palmar arch",
+  "Superficial palmar venous arch",
+  "Third common palmar digital artery",
+  "Third metacarpal bone",
+  "Trapezium",
+  "Trapezoid",
+  "Triquetral (triquetrum)",
+  "Ulna",
+  "Ulnar artery",
+  "Ulnar nerve, surface branch",
+  "Ulnar vein",
+  "Variable annular pulley of the thumb",
+  "Volar plate, DIP joint"
+ ],
+ "shown": {
+  "Triquetral (triquetrum)": "Triquetrum"
+ }
+}

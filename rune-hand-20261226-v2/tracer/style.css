@@ -1,0 +1,34 @@
+@font-face{font-family:Fredoka;font-weight:700;src:url(font/fredoka-latin-700-normal.woff2) format("woff2")}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#1f8fd6;touch-action:none;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+body{font:700 34px/1 Fredoka,sans-serif;color:#fff1d6}
+#view{position:fixed;inset:0;width:100%;height:100%;display:block}
+[hidden]{display:none!important}
+.unseen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.screen{position:fixed;inset:0;pointer-events:none}
+button{position:absolute;border:0;padding:0;background:none;color:inherit;font:inherit;cursor:pointer;pointer-events:auto;touch-action:manipulation;transition:transform .16s cubic-bezier(.3,1.8,.5,1);outline:none}
+button canvas{position:absolute;pointer-events:none}
+button:hover{transform:scale(1.04)}
+button:active{transform:scale(.95)}
+button:focus-visible::after{content:"";position:absolute;inset:-9px;border:6px solid #fff1d6;border-radius:44px}
+button span{position:absolute;left:0;right:0;bottom:17.5%;text-align:center;text-shadow:0 3px 3px rgba(40,10,0,.35);pointer-events:none}
+.small{left:max(8vw,8px);top:8.2vh;width:76px;height:76px}
+.small.home{left:auto;right:max(8vw,8px)}
+.big.side{width:max(18.6vw,150px);height:max(21vh,140px);bottom:15.6vh}
+#b-letters{left:9vw}
+#b-hand{right:9vw}
+.play{left:50%;margin-left:-15.5vw;width:31vw;height:28vh;bottom:15.6vh;font-size:62px}
+.play span{left:40%;right:8%;bottom:auto;top:50%;margin-top:-.52em;text-align:center}
+#b-rest{left:26vw}#b-more{right:26vw}
+#rest p{position:absolute;top:13vh;left:0;right:0;text-align:center;font-size:58px;text-shadow:0 4px 4px rgba(0,30,40,.4)}
+#tray button{width:18.5vw;height:20.5vh}
+@media (max-width:1100px){body{font-size:28px}.play{font-size:50px}}
+@media (prefers-reduced-motion:reduce){button{transition:none}button:hover,button:active{transform:none}}
+@media (orientation:portrait){
+  .play{left:8vw;margin:0;width:84vw;height:20vh;bottom:34vh}
+  .big.side{width:40vw;height:18vh;bottom:12vh}
+  #b-letters{left:6vw}#b-hand{right:6vw}
+  #b-rest{left:6vw}#b-more{right:6vw}
+  #rest p{font-size:34px}
+}
+@media (orientation:landscape) and (max-height:520px){body{font-size:24px}.play{font-size:40px}.big.side{width:22vw;min-width:0;height:30vh}.small{width:60px;height:60px}#rest p{font-size:36px}}

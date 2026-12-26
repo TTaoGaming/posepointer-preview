@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Privacy | PosePointer</title>
+<style>
+:root { color-scheme: light dark; --paper: #f2f6fa; --panel: #fff; --ink: #172939; --muted: #42566a; --line: #d2dfeb; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.65 system-ui, sans-serif; }
+main { width: min(100% - 2rem, 42rem); margin: clamp(1rem, 6vh, 4rem) auto; padding: clamp(1rem, 5vw, 2.5rem); border: 1px solid var(--line); border-radius: 1.25rem; background: var(--panel); overflow-wrap: anywhere; }
+h1 { font-size: clamp(1.75rem, 6vw, 2.5rem); line-height: 1.15; margin: 0; }
+h2 { font-size: 1.25rem; line-height: 1.3; margin: 1.6rem 0 0.35rem; }
+p { margin: .55rem 0; }
+.brand { margin: 0 0 .5rem; font-weight: 650; }
+.review { margin: 1.1rem 0 0; padding: .75rem 1rem; border: 1px solid var(--line); border-radius: .75rem; color: var(--muted); }
+@media (prefers-color-scheme: dark) { :root { --paper: #152333; --panel: #1d3042; --ink: #f4f8fc; --muted: #d5e2ee; --line: #516578; } }
+</style>
+</head>
+<body><main>
+<header><p class="brand">PosePointer</p><h1>Privacy</h1><p><a href="./host.html">Back to PosePointer</a></p></header>
+<h2>Camera and microphone</h2>
+<p id="p1">PosePointer asks for camera access so you can control the whiteboard with your hand.</p>
+<p id="p2">The hand tracker runs in your browser and processes camera pictures on this device.</p>
+<p id="p3">PosePointer’s camera request asks for video, not microphone access.</p>
+<p id="p4">Optional cue sounds play through your speakers or headphones.</p>
+<h2>What is sent</h2>
+<p id="p5">PosePointer is designed to keep camera pictures, hand movements, and drawings on this device.</p>
+<p id="p6">The site receives normal web requests for app files. Save or share a drawing only when you intend to send or keep a copy.</p>
+<h2>App downloads and updates</h2>
+<p id="p7">Opening the app may download files such as the whiteboard, fonts, and hand-tracking software.</p>
+<p id="p8">The browser can request the offline worker again to check for updates.</p>
+<h2>What is stored on this device</h2>
+<p id="p9">The offline worker saves app files, not camera pictures, hand movements, or drawings.</p>
+<p id="p10">Toolbar and preview preferences may stay in this browser.</p>
+<p id="p11">Offline use needs an online setup first and can stop if the browser clears its saved app files.</p>
+<p>A drawing stays in this browser, on this device, until you press New board. If you share this device, clear the board and check the browser’s site data before handing it to someone else. Clearing site data may also remove other work on this site.</p>
+<p>Hand calibration lives in memory during use. Choose Camera off to stop tracking before switching users.</p>
+<h2>Credits</h2><p><a href="./credits.html">Third-party credits and licenses</a></p><p>Excalidraw · <a href="./excalidraw.LICENSE">License</a>. Anatomy adapted from <a rel="noreferrer" href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html">BodyParts3D</a>, © The Database Center for Life Science, licensed under <a rel="noreferrer" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Changed: parts selected, frame changed, triangles reduced, positions rounded, pictures drawn from them. <a href="./vendor/anatomy/ATTRIBUTION.md">Attribution</a>.</p>
+</main></body></html>

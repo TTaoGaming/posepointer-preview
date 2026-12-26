@@ -1,0 +1,26 @@
+{
+  "limits": {"text": 400, "list": 500},
+  "kinds": {
+    "anatomy": {
+      "results": {"quiz": "text", "set": "text?", "started": "time", "ended": "time", "right": "number", "total": "number", "app_version": "text?",
+        "answers": [{"asked": "text", "picked": "text?", "correct": "text", "right": "flag"}]},
+      "sets": {"name": "text", "cards": [{"front": "text", "back": "text", "part": "text?"}]}
+    },
+    "range": {
+      "sessions": {"_switch": "range.keepReadings", "started": "time", "side": "text", "app_version": "text",
+        "rows": [{"id": "text", "kind": "text", "of": "text?", "time": "time", "side": "text", "finger": "text", "joint": "text", "movement": "text",
+          "motion": "text", "bend_deg": "number", "low_deg": "number?", "high_deg": "number?", "value_deg": "number?", "band_low_deg": "number?", "band_high_deg": "number?", "band_caution": "text?", "band_view": "text?", "band_enough": "flag?", "band_source": "text?", "band_version": "text?", "taken": "text?", "by": "text?", "method": "text?", "tries": "text?",
+          "trust": "text?", "phone": "text?", "camera": "text?", "palm_share": "number?", "hand_view": "text?", "app_version": "text?", "sample": "flag?"}]}
+    }
+  },
+  "settings": {
+    "range.keepReadings": false,
+    "core.autoChip": "",
+    "core.offMain": "on",
+    "core.slowOneHand": "off",
+    "core.chipTrial": "on",
+    "core.handModel": "full",
+    "core.follow": "on",
+    "core.hands": "both"
+  }
+}

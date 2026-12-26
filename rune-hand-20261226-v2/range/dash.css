@@ -1,0 +1,77 @@
+/* four screens and one Export */
+#tabs{order:9;width:100%;display:grid;gap:8px;padding:4px 0}
+header{flex-wrap:wrap}#tabs button{min-height:72px;font-size:18px;font-weight:600;padding:4px}
+#tabs button[aria-pressed=true]{background:#e8f1ff;color:#0b101c}#tabs button:disabled{opacity:.45}
+[data-screen=start] #tabs{display:none}
+#dash{grid-area:side;min-width:0;min-height:0;overflow:auto;padding:4px 12px 0;font-size:16px}
+body:not([data-screen=readout]) #dash,body:not([data-tab=dash]) #dash,body[data-screen=readout][data-tab=dash] #readout,body[data-screen=readout][data-tab=dash] #stage,body[data-screen=readout][data-tab=table] #stage{display:none}
+body[data-screen=readout][data-screen]{grid-template:auto minmax(0,1fr) auto auto/minmax(0,1fr);grid-template-areas:"top" "side" "dock" "foot"}
+#clinic,#close{top:var(--under,8px)}
+#dash .sum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#dash .tile,#dash .most{background:var(--plate);border-radius:18px;padding:10px 14px}
+#dash small{display:block;color:var(--soft);font-size:16px;line-height:1.35}#dash .counts{display:flex;gap:16px;align-items:center;min-height:40px}#dash .counts span{display:inline-flex;gap:6px;align-items:center}#dash .counts b{font-size:28px}
+#dash .most{margin-top:8px}#dash .most b{display:block;font-size:19px}#dash .pic{display:block;width:100%;max-height:44dvh;margin-top:10px}
+#dash .names{display:grid;grid-template-columns:1fr 1fr;text-align:center;color:var(--soft)}#dash .keys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px;margin:8px 0 0}#dash .keys span{display:flex;gap:8px;align-items:center}#dash .dot{width:16px;height:16px;flex:none}#dash .fine{color:var(--soft);margin:6px 0 12px}
+#dash .chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:6px;margin-bottom:6px}#dash .chips button{min-height:72px;font-size:16px}#dash button[aria-pressed=true]{background:#e8f1ff;color:#0b101c}
+#dash .joint{border-top:1px solid var(--line);padding:4px 0 10px}#dash .name{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:72px;background:none;border:0;padding:4px 0;text-align:left;font-size:18px}#dash .hint{font-size:16px;color:#7cc4ff}
+#dash .jline{display:grid;grid-template-columns:14px 16px minmax(0,1fr) 22% 92px;align-items:center;gap:8px;min-height:30px}#dash .why{grid-column:3/6;color:var(--soft)}#dash .bar,#dash .spark{width:100%;display:block}#dash .range{text-align:right;font-size:19px;white-space:nowrap}
+#dash .more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;text-align:center;margin-top:8px}#dash .more b{font-size:20px;display:block}#dash .gauge{width:min(100%,210px);display:block;margin:auto}#dash .add{width:100%;min-height:72px;margin-top:8px}
+@media (orientation:landscape) and (min-height:501px){body[data-screen=measure]{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}}
+@media (orientation:landscape){#dash{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:0 28px;align-content:start;width:100%;max-width:1320px;margin:0 auto}#dash .glance{position:sticky;top:0;align-self:start}}
+@media (max-width:620px){}
+@media (orientation:landscape) and (max-height:500px){body[data-screen=measure] #tabs{display:none}#tabs button{min-height:44px;font-size:13px;line-height:1.1;padding:0 4px;white-space:nowrap}#tabs{padding:2px 0;gap:4px}#dash .glance{position:static}#dash .chips button,#dash .name,#dash .add{min-height:48px}}
+/* straightening leads; bending is one press away */
+#dash .moves{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}#dash .moves button{min-height:72px;font-size:18px;font-weight:600}
+#dash .jline .bar:last-of-type{grid-column:auto}#dash .each .jline:has(.bar:nth-last-child(2)){grid-template-columns:14px 16px minmax(0,1fr) 120px}#dash .title{display:block;font-size:18px;padding:8px 0 4px}
+/* two dates */
+#dates{grid-area:side;min-height:0;overflow:auto;padding:4px 12px;font-size:17px;width:100%;max-width:900px;margin:0 auto}
+body:not([data-screen=readout]) #dates,body:not([data-tab=dates]) #dates,body[data-screen=readout][data-tab=dates] #readout,body[data-screen=readout][data-tab=dates] #stage{display:none}
+#dates>button{min-height:72px;width:100%;font-size:18px}.visits{width:100%;border-collapse:collapse;margin:10px 0}.visits th,.visits td{border:1px solid var(--line);padding:6px 8px;text-align:left}.visits .changed{font-weight:700;background:#3a2a12}#dates .fine{color:var(--soft)}
+/* the therapist's page is a screen of its own, not a box over the sheet */
+#clinic{left:0;right:0;bottom:0;width:auto;max-width:none;height:auto;max-height:none;margin:0;border:0;border-radius:18px 18px 0 0;overflow:auto;padding-inline:max(12px,calc(50% - 450px))}#clinic .gap{display:block;font-weight:600}
+@media (min-width:621px){#tabs{grid-template-columns:repeat(7,minmax(0,1fr))}}
+@media (max-width:620px){#tabs{grid-template-columns:repeat(4,minmax(0,1fr))}#tabs button{font-size:15px}}
+/* seven buttons must still fit a small phone and a short screen */
+@media (max-width:620px){#tabs{gap:6px}#tabs button{font-size:calc(13px - min(2px,var(--camera-w,0px)));padding:0 2px;min-width:0}}
+@media (orientation:landscape) and (max-height:500px){#tabs button{white-space:normal;font-size:12px;padding:0 2px;min-width:0}}
+/* choosing a check */
+#checks .picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#checks .picks button{min-height:72px;font-size:16px;font-weight:600;padding:4px}#checks .picks small{display:block;font-weight:400;font-size:13px}#checks [aria-pressed=true]{background:#e8f1ff;color:#0b101c}#checks .source{font-size:14px;color:var(--soft);margin:6px 0;text-align:center}#checks a{color:#7cc4ff}
+[data-screen=measure] #cue{font-size:18px}
+/* a short screen still shows every start button; the header keeps one height with or without New person */
+#ready{overflow:auto;min-height:0}@media (max-height:500px){#checks .picks button{min-height:48px;font-size:13px}#checks .picks small,#checks .source{font-size:11px;margin:2px 0}#ready h2{font-size:15px;margin:4px 0}#begin button{min-height:44px}}
+@media (min-height:501px){header{min-height:52px}body:not([data-screen=start]) header #more{min-height:44px}}
+.keep{text-align:center;margin:8px 0}.keep button{min-height:72px;width:100%}.keep button[aria-pressed=true]{background:#e8f1ff;color:#0b101c}.keep small{display:block;font-size:13px;color:var(--soft);margin-top:4px}
+.visit{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;margin:6px 0}.visit button{min-height:72px;padding:0 14px}
+@media (max-height:700px){.keep button,.visit button{min-height:48px}.keep{margin:4px 0}.keep small{font-size:11px}}
+/* short screens: the start choices shrink into rows so all of them stay on the screen */
+@media (max-height:500px){#ready h2{display:none}#begin{display:flex;flex-direction:row;gap:6px}#begin>button{flex:1;min-width:0;padding:0 4px;font-size:14px}#checks .picks button{min-height:44px}#checks .picks small{display:inline;margin-left:4px}#checks .source{font-size:10px;line-height:1.2;margin:2px 0}#checks .keep{margin:2px 0}#checks .keep button{min-height:44px;font-size:14px}#checks .keep small{display:none}}
+@media (orientation:landscape) and (max-height:700px){#ready{font-size:14px}#checks .picks button,#checks .keep button{min-height:48px}}
+
+/* while the hands move, a phone gives its height to them: the screens' buttons come back after Done. The words have their own line under the hands. */
+@media (max-width:620px) and (orientation:portrait){[data-screen=measure] #tabs{display:none}}
+@media (min-height:501px){[data-screen=measure] #stage{display:grid;grid-template-rows:minmax(0,1fr) auto}[data-screen=measure] #stage canvas{position:relative;grid-area:1/1;min-height:0}[data-screen=measure] #cue{position:static;grid-row:2;padding:4px 0}}
+#which{order:10;width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#which button{min-height:44px;font-size:15px;font-weight:600}
+#which button[aria-pressed=true]{background:#e8f1ff;color:#0b101c}[data-screen=start] #which{display:none}
+@media (orientation:landscape) and (max-height:500px){body[data-screen=measure] #which{display:none}#which{gap:4px}#which button{min-height:44px;font-size:13px}}
+@media (max-width:620px) and (orientation:portrait){[data-screen=measure] #which{display:none}}
+/* results on a phone or a laptop: the buttons give their height to the chart and the table */
+@media (max-width:620px),(max-height:820px){body[data-screen=readout] #tabs{gap:6px;padding:0}body[data-screen=readout] #tabs button{min-height:48px;font-size:13px;padding:0 2px}body[data-screen=readout] #which button{min-height:44px}body[data-screen=readout] #dash .moves button{min-height:48px;font-size:16px}}
+/* a laptop is wide and short: the hands choice sits beside the tabs, so the whole chart and the total row are in view */
+@media (min-width:900px) and (max-height:820px){body[data-screen=readout] #tabs{width:calc(72% - 8px)}body[data-screen=readout] #which{width:28%;margin-left:auto;align-self:center}body[data-screen=readout] #which button{min-height:48px}body[data-screen=readout] #dash .pic{max-height:34dvh}}
+/* a phone on its side (HR-29, HR-30). Inside the bar there are about 288 pixels of height: the title and the small print give way,
+ * the instruction stands under the hands, and the first numbers are in view without scrolling */
+@media (orientation:landscape) and (max-height:500px){
+body[data-screen=measure] header{display:none}body[data-screen=measure] footer p:not(#said){display:none}body[data-screen=measure] #said{font-size:12px}
+body[data-screen=measure] #stage{display:grid;grid-template-rows:minmax(0,1fr) auto}body[data-screen=measure] #stage canvas{position:relative;grid-area:1/1;min-height:0}body[data-screen=measure] #cue{position:static;grid-row:2;font-size:13px;line-height:1.2}
+body[data-screen=measure] #live{padding-top:2px}body[data-screen=measure] #dock button{min-height:44px}
+body[data-screen=readout] header{min-height:0;gap:4px;padding:max(2px,var(--pp-bar-bottom,0px)) 12px 0}body[data-screen=readout] h1,body[data-screen=readout] #stamp{display:none}
+body[data-screen=readout] #tabs{order:1;width:100%}body[data-screen=readout] #tabs button{min-height:44px}
+body[data-screen=readout] #which{order:2;width:auto;flex:1;margin:0}body[data-screen=readout] #which button{min-height:44px}
+body[data-screen=readout] header #more{order:3;min-height:0;margin:0}body[data-screen=readout] header #more button{min-height:44px}
+body[data-screen=readout] footer{padding:0 12px}body[data-screen=readout] footer p{font-size:10px;line-height:1.2}body[data-screen=readout] footer p#said{font-size:11px}
+body[data-screen=readout] #readout .fields{margin:0}body[data-screen=readout] #readout .fields :is(input,span){min-height:0;height:22px}
+body[data-screen=readout] #readout{padding-top:2px}
+body[data-screen=readout] #dash{padding-top:2px}body[data-screen=readout] #dash .moves{grid-column:1/-1;margin:0}body[data-screen=readout] #dash .moves button{min-height:44px;font-size:14px}
+body[data-screen=readout] #dash .chips{display:flex;flex-wrap:nowrap;gap:4px}body[data-screen=readout] #dash .chips button{min-height:44px;min-width:0;flex:1;padding:0 2px;font-size:12px}
+}
+/* a starred number beside a signed one still fits its box on a narrow phone */
+@media (max-width:700px){.chart td b{padding:2px 1px;letter-spacing:-.6px}}
